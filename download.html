@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffffff">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Download · SeekCT</title>
+<title>Download · Where2InspeCT</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%230b2034'/%3E%3Ccircle cx='20' cy='20' r='12' fill='none' stroke='%2389d6df' stroke-width='3'/%3E%3Cpath stroke='white' stroke-width='3' d='M17 20h6M20 17v6'/%3E%3C/svg%3E">
 <style>
 :root{--ink:#10182c;--slate:#344258;--muted:#586779;--sea:#086779;--rule:#d9e1e8;--header:clamp(66px,4.16vw,94px);--page: min(1120px,86vw)}
@@ -25,11 +25,11 @@ svg{display:block;flex:none}
 .brand{font-size:clamp(22px,1.48vw,34px);font-weight:750;letter-spacing:-.026em;color:var(--slate);gap:.58em}
 .brand svg{width:1.26em;height:1.26em}
 main{min-height:calc(100vh - var(--header));min-height:calc(100svh - var(--header));display:grid;place-content:center;justify-items:center;gap:28px;padding:20px 5vw calc(20px + var(--header))}
-h1{font-size:clamp(50px,5vw,76px);line-height:1.12;font-weight:760;letter-spacing:-.05em}
+h1{font-size:min(12vw,clamp(50px,5vw,76px));line-height:1.12;font-weight:760;letter-spacing:-.05em}
 .download{display:inline-flex;align-items:center;gap:.6em;background:var(--ink);color:white;font:600 17px/1.3 "Segoe UI",system-ui,sans-serif;padding:15px 30px;border-radius:.52em;cursor:default}
 .download:disabled{opacity:1;color:white}
 .home{font-weight:560}
-@media(max-width:680px){.top{padding-inline:5vw}}
+@media(max-width:680px){.top{padding-inline:5vw}.brand{font-size:min(5.8vw,22px)}}
 </style>
 </head>
 <body>
@@ -38,19 +38,19 @@ h1{font-size:clamp(50px,5vw,76px);line-height:1.12;font-weight:760;letter-spacin
  <symbol id="i-download" viewBox="0 0 24 24"><path d="M9.8 1h4.4v9H19l-7 7.2L5 10h4.8zM2 15h3v4h14v-4h3v5q0 2-2 2H4q-2 0-2-2z"/></symbol>
 </svg>
 <header class="top">
- <a href="./" class="brand inline" aria-label="SeekCT">
+ <a href="./" class="brand inline" aria-label="Where2InspeCT">
   <svg viewBox="0 0 48 48" aria-hidden="true">
    <defs><radialGradient id="gradient" cx=".29" cy=".19" r=".85"><stop stop-color="#30546b"/><stop offset=".65" stop-color="#0d2335"/><stop offset="1" stop-color="#060f1d"/></radialGradient></defs>
    <circle cx="24" cy="24" r="23.4" fill="url(#gradient)"/>
    <g fill="none" stroke="#8cd5df" stroke-width="2.3"><circle cx="24" cy="24" r="15.2" stroke-dasharray="33 5 17 6 29 6" transform="rotate(-28 24 24)"/><path d="M24 4v9m0 22v9M4 24h8m24 0h8" stroke-width="1.5"/></g>
    <path fill="#e9fcff" d="M21.7 14.5c-3.1 0-8.4 9.3-7.6 14.8.3 2.2 3.2 2 7.8-.5 1.1-.6 1.1-3 1.1-6.8 0-4.4.6-7.5-1.3-7.5Zm4.6 0c3.1 0 8.4 9.3 7.6 14.8-.3 2.2-3.2 2-7.8-.5C25 28.2 25 25.8 25 22c0-4.4-.6-7.5 1.3-7.5Z"/>
    <circle cx="29" cy="23" r="2.3" fill="#04889e"/>
-  </svg>SeekCT
+  </svg>Where2InspeCT
  </a>
   <a class="inline home" href="./"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg>Home</a>
 </header>
 <main>
-  <h1>SeekCT</h1>
+  <h1>Where2InspeCT</h1>
   <button class="download" type="button" disabled><svg class="i" aria-hidden="true"><use href="#i-download"/></svg>Download</button>
 </main>
 </body>
