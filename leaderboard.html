@@ -77,7 +77,7 @@ td:last-child{padding-block:7px}
  .links svg{width:18px;height:18px}.links .hf{width:21px}
 }
 @media(max-width:500px){
- .tasks{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px 1px;font-size:clamp(11px,3.05vw,14px);margin:18px 0}
+ .tasks{grid-template-columns:1.24fr 1fr 1fr 1fr 1.22fr;gap:8px 1px;font-size:clamp(11px,3.05vw,14px);margin:18px 0}
  .tasks a{flex-direction:column;gap:3px;justify-self:stretch;padding-block:5px}
  .tasks svg{width:18px;height:18px}
  tr>:first-child{width:10%}
@@ -117,16 +117,16 @@ td:last-child{padding-block:7px}
 <main>
  <h1>Leaderboard</h1>
  <div class="tasks" role="navigation" aria-label="Rank by task">
-   <a href="#overall" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21v-9h6v9m0 0V4h6v17m0 0V9h6v12M2 21h20"/></svg>Overall</a>
+   <a href="#overall" aria-current="page" aria-label="Aggregate · Overall ranking"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21v-9h6v9m0 0V4h6v17m0 0V9h6v12M2 21h20"/></svg>Aggregate</a>
    <a href="#t1" aria-label="Task 1 · Detect · Detection"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3M5.5 12q6.5-8.5 13 0-6.5 8.5-13 0Z"/><circle cx="12" cy="12" r="1.2"/></svg>Detect</a>
    <a href="#t2" aria-label="Task 2 · Locate · Localization"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></svg>Locate</a>
    <a href="#t3" aria-label="Task 3 · Count · Regional counting"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h15M4 15h15M10 3 7 21M17 3l-3 18"/></svg>Count</a>
    <a href="#t4" aria-label="Task 4 · Find · Additional lesion search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg>Find</a>
-   <a href="#t5" aria-label="Task 5 · Organs · Organ search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v6l-4 4m4-4 4 4M9.6 8C9 5.8 7.4 6 6.3 7.7 4.6 10.6 2.7 14.5 2.4 18c-.3 3.8 3 3 6.1 1.2 1.1-.7 1.4-1.5 1.4-3.8v-3.6M14.4 8c.6-2.2 2.2-2 3.3-.3 1.7 2.9 3.6 6.8 3.9 10.3.3 3.8-3 3-6.1 1.2-1.1-.7-1.4-1.5-1.4-3.8v-3.6"/></svg>Organs</a>
+   <a href="#t5" aria-label="Task 5 · Screen · Organ search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v6l-4 4m4-4 4 4M9.6 8C9 5.8 7.4 6 6.3 7.7 4.6 10.6 2.7 14.5 2.4 18c-.3 3.8 3 3 6.1 1.2 1.1-.7 1.4-1.5 1.4-3.8v-3.6M14.4 8c.6-2.2 2.2-2 3.3-.3 1.7 2.9 3.6 6.8 3.9 10.3.3 3.8-3 3-6.1 1.2-1.1-.7-1.4-1.5-1.4-3.8v-3.6"/></svg>Screen</a>
    <a href="#t6" aria-label="Task 6 · Measure · Diameter measurement"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 16 13-13a1.4 1.4 0 0 1 2 0l3 3a1.4 1.4 0 0 1 0 2L8 21a1.4 1.4 0 0 1-2 0l-3-3a1.4 1.4 0 0 1 0-2ZM6 13l2 2m1-5 2 2m1-5 2 2m1-5 2 2"/></svg>Measure</a>
-   <a href="#t7" aria-label="Task 7 · Phases · Dual-phase localization"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 8 10-5 10 5-10 5L2 8Zm0 5 10 5 10-5M2 17l10 5 10-5"/></svg>Phases</a>
+   <a href="#t7" aria-label="Task 7 · Pinpoint · Dual-phase localization"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 8 10-5 10 5-10 5L2 8Zm0 5 10 5 10-5M2 17l10 5 10-5"/></svg>Pinpoint</a>
    <a href="#t8" aria-label="Task 8 · Track · Lesion tracking"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="5" r="2.6"/><circle cx="19" cy="19" r="2.6"/><path d="M8 5h9a3.5 3.5 0 0 1 0 7H7a3.5 3.5 0 0 0 0 7h9"/></svg>Track</a>
-   <a href="#t9" aria-label="Task 9 · History · Nodule history"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v5h5m-4.8 0a9 9 0 1 1 1 6M12 7v5l3.5 2"/></svg>History</a>
+   <a href="#t9" aria-label="Task 9 · Backtrack · Nodule history"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v5h5m-4.8 0a9 9 0 1 1 1 6M12 7v5l3.5 2"/></svg>Backtrack</a>
  </div>
  <table aria-label="Where2InspeCT leaderboard">
   <thead>
@@ -279,7 +279,7 @@ function showTask() {
   const digits = task === 0 ? 1 : task === 6 ? 2 : 3;
   for (const {id, score, rank} of standings([...rows.keys()], task)) {
     const row = rows.get(id);
-    row.querySelector('.rank').textContent = rank ?? '';
+    row.querySelector('.rank').textContent = rank === undefined ? '' : String(rank);
     row.querySelector('.score').textContent = score === undefined ? '' : score.toFixed(digits);
     body.append(row);
   }
