@@ -95,9 +95,10 @@ aside::-webkit-scrollbar{display:none}
 #dismiss{margin-left:auto;width:29px;height:29px;display:grid;place-items:center;border-radius:4px}
 #dismiss svg{width:18px;height:18px}
 #dismiss:hover{background:#f0f2f3}
-#notes{--label:clamp(98px,8vw,116px);padding:20px 21px 26px;overflow:auto;overscroll-behavior:contain;font-size:14px;line-height:1.5;font-variant-numeric:tabular-nums}
+#notes{container-type:inline-size;--label:clamp(84px,31cqi,108px);padding:20px 21px 26px;overflow:auto;overscroll-behavior:contain;font-size:14px;line-height:1.5;font-variant-numeric:tabular-nums}
 .identity{display:flex;gap:10px;align-items:center;margin-bottom:9px}
-.identity .portrait{width:50px;height:50px;border-radius:5px}
+.identity .portrait{width:clamp(56px,21cqi,72px);height:auto;aspect-ratio:1;border-radius:6px}
+.identity:has(dt:nth-of-type(3)) .portrait{width:clamp(68px,29cqi,96px)}
 .identity dl{flex:1;min-width:0}
 #notes h3{margin:19px 0 12px;border-top:1px solid #dde1e3;padding-top:16px;line-height:1.35;font-size:16px;letter-spacing:-.2px;font-weight:700}
 #notes dl{margin:0;display:grid;grid-template-columns:var(--label) minmax(0,1fr);gap:9px 14px;overflow-wrap:break-word}
@@ -128,7 +129,7 @@ dialog canvas{width:min(630px,93vw,78vh);border-radius:0;touch-action:pan-y}
 @media(max-width:720px){
  #desk,#desk.reading{width:100%;height:100dvh}
  #record header{height:58px}
- #notes{padding:18px 16px 24px;--label:clamp(86px,25vw,108px)}
+ #notes{padding:18px 16px 24px}
  #notes dl{column-gap:10px}
  main{width:100%;height:100dvh;grid-template-columns:minmax(0,1fr);border-radius:0;outline:none}
  nav,aside{display:none}

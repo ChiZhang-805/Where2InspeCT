@@ -141,13 +141,12 @@ function drawRecord(){
   notes.replaceChildren();
   const identity=note(notes,'div','');
   identity.className='identity';
-  fields(identity,[['Patient ID',code(active)],['Study',info.study]]);
-  identity.insertAdjacentHTML('beforeend',portrait(active.id));
-  const details=[];
-  if(info.age)details.push(['Age',info.age.replace(/\.$/,'')]);
+  const details=[['Patient ID',code(active)],['Study',info.study]];
+  if(info.age)details.push(['Age',String(info.age).replace(/^(\d+) at .+$/,'$1')]);
   if(info.sex)details.push(['Sex',info.sex.replace(/\.$/,'')]);
-  details.push(['Indication',info.purpose]);
-  fields(notes,details);
+  fields(identity,details);
+  identity.insertAdjacentHTML('beforeend',portrait(active.id));
+  fields(notes,[['Indication',info.purpose]]);
   for(const [heading,rows] of info.sections){
     if(!rows.length)continue;
     note(notes,'h3',heading);
