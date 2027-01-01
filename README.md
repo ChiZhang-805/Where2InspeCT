@@ -4,6 +4,8 @@
 
 Where2InspeCT evaluates how medical agents choose where to look when searching for and tracking lesions in 3D CT scans. Each example pairs a question with selected views from the training split. Drag a slice horizontally to browse the scan. On a 3D projection, drag horizontally to rotate or drag the horizontal line up and down to select a slice. With the projection focused, use the left and right arrow keys to rotate and the up and down arrow keys to change slices. A blue circle marks a finding supplied in the question.
 
+Click an Answer ribbon to reveal the reference. The robot icon opens a [case replay](https://chizhang-805.github.io/Where2InspeCT/chat.html#t1). Right-click a conversation or select the chart icon to view its imaging record. The dialogue is scripted, and patient numbers are display aliases. The public examples use the training previews and omit personal histories. Message drafts stay on the page.
+
 ## Local preview
 
 Run `python -m http.server 8000 --bind 127.0.0.1` in this directory and open [localhost](http://127.0.0.1:8000/). The site uses static HTML, CSS and JavaScript.

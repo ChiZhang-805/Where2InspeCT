@@ -8,29 +8,36 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%230b2034'/%3E%3Ccircle cx='20' cy='20' r='12' fill='none' stroke='%2389d6df' stroke-width='3'/%3E%3Cpath stroke='white' stroke-width='3' d='M17 20h6M20 17v6'/%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box}
-:root{font:15px/1.46 "Segoe UI",system-ui,sans-serif;color:#202327;background:#fff;--subtle:#747b82;--green:#158558}
-body{margin:0;display:grid;place-items:center;height:100vh;height:100dvh}
+:root{font:15px/1.46 "Segoe UI",system-ui,sans-serif;color:#202327;background:#c5d4df;--subtle:#747b82;--green:#158558}
+body{margin:0;overflow:hidden;display:grid;place-items:center;height:100vh;height:100dvh}
 button,a{color:inherit;text-decoration:none;font:inherit;cursor:pointer;padding:0;border:0;background:none}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #258962;outline-offset:-2px}
 button:disabled{cursor:default}
 svg{width:22px;height:22px;flex:none;display:block}
 [hidden]{display:none!important}
-main{width:min(1160px,94vw);height:min(796px,90vh);height:min(796px,90dvh);background:#f5f5f5;display:grid;grid-template-columns:60px 268px minmax(0,1fr);border-radius:8px;overflow:hidden;box-shadow:0 14px 54px #131f301f,0 2px 6px #131f300c;outline:1px solid #101c2817}
+#desk{--sheet:clamp(336px,25vw,388px);width:min(1160px,94vw);height:min(796px,90vh);height:min(796px,90dvh);display:grid;grid-template-columns:minmax(0,1fr) 0px;column-gap:0;transition:width .28s,grid-template-columns .28s,column-gap .28s}
+#desk.reading{width:min(calc(1178px + var(--sheet)),96vw);grid-template-columns:minmax(0,1fr) var(--sheet);column-gap:18px}
+main{min-height:0;min-width:0;background:#f5f5f5;display:grid;grid-template-columns:60px 268px minmax(0,1fr);border-radius:8px;overflow:hidden;box-shadow:0 22px 65px #162e4533,0 3px 10px #152e4012;outline:1px solid #101c2817}
 nav{background:#2a2d31;color:#a5adb4;display:flex;flex-direction:column;align-items:center;padding:20px 0 18px;gap:20px}
 nav a,nav button,.tools button,.tools a,#mobile{display:grid;place-items:center;width:34px;height:34px}
 nav a:hover,nav button:hover{color:#fff}
 nav .chats{color:#37d579}
-nav .brand{margin:0 0 12px}
-.brand svg{width:38px;height:38px}
+nav .me{margin:0 0 12px;width:39px;height:39px}
+.me .portrait{width:100%;height:100%}
 nav a:last-child{margin-top:auto}
-aside{background:#eceeef;border-right:1px solid #dfe1e3;overflow:auto}
-.find{height:68px;display:flex;align-items:center;padding:0 14px;gap:8px;background:#f7f7f8}
+aside{scrollbar-width:thin;scrollbar-color:#c7cbcf transparent;min-height:0;min-width:0;background:#eceeef;border-right:1px solid #dfe1e3;overflow:auto}
+.find{position:sticky;top:0;z-index:1;height:68px;display:flex;align-items:center;padding:0 14px;gap:8px;background:#f7f7f8}
 .find label{display:flex;align-items:center;background:#e7e9eb;padding:6px 10px;border-radius:5px;color:#7d858c;gap:7px;width:100%}
 .find input{border:none;width:100%;background:transparent;outline:none;font:inherit;font-size:14px;color:#13222a}
 .find label:focus-within{box-shadow:inset 0 0 0 1px #bfc7cb;background:white}
 .find svg{height:16px;width:16px}
 #list button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:15px 14px}
-#list button:hover{background:#e1e3e4}
+#list button:hover,#list button[aria-expanded=true]{background:#e1e3e4}
+#list button{-webkit-touch-callout:none;user-select:none}
+#context{position:fixed;z-index:8;background:white;border:1px solid #0002;box-shadow:0 5px 18px #18304328;border-radius:6px;padding:4px}
+#context button{display:flex;align-items:center;gap:10px;padding:9px 14px;border-radius:3px;font-size:14px}
+#context svg{width:18px;height:18px}
+#context button:hover,#context button:focus-visible{background:#edf0f2}
 #list [aria-current=true]{background:#d6dadd}
 .portrait{width:43px;height:43px;border-radius:5px;overflow:hidden;flex:none}
 .contact{min-width:0;flex:auto}
@@ -67,8 +74,32 @@ footer{background:#fff;border-top:1px solid #e1e3e4;min-height:100px;padding:13p
 .compose{display:flex;align-items:center;gap:18px;color:#62676d}
 .compose svg{width:20px;height:20px}
 .compose svg:last-child{margin-left:auto}
-footer textarea{border:0;height:22px;resize:none;background:white}
-footer button{padding:4px 23px;background:#f0f2f1;color:#6c9e82;border-radius:4px;align-self:flex-end;font-size:14px;margin-top:-16px}
+footer textarea{border:0;height:clamp(46px,7vh,78px);resize:none;background:white;padding:0;width:100%;outline:none;caret-color:#181d23;color:#222;font:inherit;line-height:1.45}
+footer button{padding:4px 23px;background:#f0f2f1;color:#08875c;border-radius:4px;align-self:flex-end;font-size:14px;margin-top:0}
+footer button:hover{background:#e8eeeb}footer button:active{background:#d9e4df}
+#record{align-self:stretch;min-height:0;width:var(--sheet);background:white;overflow:hidden;color:#202e3a;box-shadow:0 18px 48px #19355426,0 2px 5px #142c4112;outline:1px solid #102c4014;border-radius:8px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateX(8px);transition:opacity .18s,transform .28s}
+#desk.reading #record{opacity:1;visibility:visible;transform:none;transition-delay:.08s}
+#record header{flex:none;background:white;height:68px;padding:0 22px;border-color:#e3e8eb}
+#record header>svg{color:#167263}
+#record h2{font-size:17px;font-weight:600;margin:0}
+#dismiss{margin-left:auto;width:29px;height:29px;display:grid;place-items:center;border-radius:4px;color:#55636a}
+#dismiss svg{width:18px;height:18px}
+#dismiss:hover{background:#f0f2f3}
+#notes{padding:24px 25px 28px;overflow:auto;scrollbar-width:thin;overscroll-behavior:contain}
+.identity{display:flex;align-items:center;gap:15px}
+.identity .portrait{width:57px;height:57px;border-radius:6px}
+.identity strong{display:block;font-weight:600;font-size:19px;letter-spacing:-.4px}
+.identity small{display:block;font-size:14px;color:#53626d;margin-top:1px}
+#notes h3{margin:22px 0 8px;border-top:1px solid #dce5e7;padding-top:18px;line-height:1.4;color:#1c7465;font-size:11.5px;letter-spacing:1.25px;text-transform:uppercase;font-weight:650}
+#notes p,#notes dl{margin:0;font-size:14px;line-height:1.55}
+#notes dl{display:grid;grid-template-columns:32% 1fr;gap:9px 12px;overflow-wrap:anywhere}
+#notes dt{color:#62707c}#notes dd{margin:0}
+#series{display:flex;gap:12px;margin-top:15px}
+#series button{cursor:zoom-in;text-align:left;min-width:0}
+#series canvas{width:104px;height:auto;border-radius:4px}
+#series span{display:block;color:#606f7a;font-size:12px;margin-top:4px}
+#series button:hover canvas{outline:2px solid #3c997e}
+#shade{display:none}
 dialog{padding:0;color:white;border:0;background:#0d1217;max-width:96vw;border-radius:8px;overflow:hidden}
 dialog::backdrop{background:#0b121bd6}
 dialog form{display:flex;align-items:center;gap:12px;padding:10px 12px}
@@ -76,8 +107,15 @@ dialog form button{padding:6px}
 dialog form span{margin:auto;font-size:14px;font-variant-numeric:tabular-nums}
 dialog canvas{width:min(630px,93vw,78vh);border-radius:0;touch-action:pan-y}
 @keyframes arrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@media(max-width:940px){main{grid-template-columns:52px 224px minmax(0,1fr)}#list button{gap:9px;padding:13px 10px}#feed{padding:17px}.contact i{display:none}.tools{gap:0}header{padding:0 12px}}
+@media(max-width:1150px){main{grid-template-columns:52px 224px minmax(0,1fr)}#list button{gap:9px;padding:13px 10px}#feed{padding:17px}.contact i{display:none}.tools{gap:0}header{padding:0 12px}}
+@media(max-width:1030px){
+ #desk.reading{width:min(1160px,94vw);column-gap:0;grid-template-columns:minmax(0,1fr) 0px}
+ #record{position:fixed;right:0;top:0;bottom:0;z-index:6;border-radius:0;width:min(92vw,395px)}
+ #desk.reading #shade{display:block;position:fixed;inset:0;background:#17263059;z-index:5}
+}
 @media(max-width:720px){
+ #desk,#desk.reading{width:100%;height:100dvh}
+ #record header{height:58px}
  main{width:100%;height:100dvh;grid-template-columns:minmax(0,1fr);border-radius:0;outline:none}
  nav,aside{display:none}
  #mobile{display:grid}
@@ -86,21 +124,15 @@ dialog canvas{width:min(630px,93vw,78vh);border-radius:0;touch-action:pan-y}
  header{gap:6px;padding:0 9px}h1{font-size:16px}.tools button,.tools a{width:30px}
  section{grid-template-rows:58px minmax(0,1fr) auto}#feed{padding:16px 12px}
  .msg{gap:9px}.bubble{font-size:15px;padding:8px 11px}.msg .portrait{width:36px;height:36px}
- .contact i{display:block}footer{min-height:76px;padding:12px 16px}
+ .contact i{display:block}footer{min-height:76px;padding:12px 16px;gap:6px}footer textarea{height:40px}
  .film canvas,.volume canvas{width:min(47vw,182px)}
 }
-@media(prefers-reduced-motion:reduce){.msg{animation:none}}
+@media(prefers-reduced-motion:reduce){.msg{animation:none}#desk,#record{transition:none!important}}
 </style>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
-<symbol id="i-mark" viewBox="0 0 48 48">
-   <defs><radialGradient id="gradient" cx=".29" cy=".19" r=".85"><stop stop-color="#30546b"/><stop offset=".65" stop-color="#0d2335"/><stop offset="1" stop-color="#060f1d"/></radialGradient></defs>
-   <circle cx="24" cy="24" r="23.4" fill="url(#gradient)"/>
-   <g fill="none" stroke="#8cd5df" stroke-width="2.3"><circle cx="24" cy="24" r="15.2" stroke-dasharray="33 5 17 6 29 6" transform="rotate(-28 24 24)"/><path d="M24 4v9m0 22v9M4 24h8m24 0h8" stroke-width="1.5"/></g>
-   <path fill="#e9fcff" d="M21.7 14.5c-3.1 0-8.4 9.3-7.6 14.8.3 2.2 3.2 2 7.8-.5 1.1-.6 1.1-3 1.1-6.8 0-4.4.6-7.5-1.3-7.5Zm4.6 0c3.1 0 8.4 9.3 7.6 14.8-.3 2.2-3.2 2-7.8-.5C25 28.2 25 25.8 25 22c0-4.4-.6-7.5 1.3-7.5Z"/>
-   <circle cx="29" cy="23" r="2.3" fill="#04889e"/>
- </symbol>
+<symbol id="file" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H5v16h14V5h-4M9 3h6v4H9zM8 12h8M8 16h5"/></g></symbol>
 <g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
 <symbol id="prev" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></symbol>
 <symbol id="next" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></symbol>
@@ -121,9 +153,10 @@ dialog canvas{width:min(630px,93vw,78vh);border-radius:0;touch-action:pan-y}
 </g>
 <symbol id="talk" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3c-6 0-10 4-10 9 0 3 1.6 5.3 4.2 7l-.5 3 4.4-1.5c6.1 1 11.9-3.1 11.9-8.5 0-5-4-9-10-9Z"/></symbol>
 </svg>
+<div id="desk">
 <main>
 <nav aria-label="Project">
- <a class="brand" href="./" aria-label="Where2InspeCT home" title="Where2InspeCT"><svg><use href="#i-mark"/></svg></a>
+ <div class="me" title="Doctor"></div>
  <button class="chats" aria-label="Search cases" title="Search cases"><svg><use href="#talk"/></svg></button>
  <a href="./#tasks" aria-label="All tasks" title="All tasks"><svg><use href="#book"/></svg></a>
  <a href="./" aria-label="Home" title="Home"><svg><use href="#home"/></svg></a>
@@ -140,17 +173,29 @@ dialog canvas{width:min(630px,93vw,78vh);border-radius:0;touch-action:pan-y}
   <div class="tools">
    <button id="toggle" aria-label="Pause"><svg><use href="#pause"/></svg></button>
    <button id="restart" aria-label="Replay" title="Replay"><svg><use href="#again"/></svg></button>
+   <button id="openRecord" aria-label="View patient record" title="View patient record" aria-controls="record" aria-expanded="false"><svg><use href="#file"/></svg></button>
    <a id="leave" href="./#tasks" aria-label="Return to example" title="Return to example"><svg><use href="#close"/></svg></a>
   </div>
  </header>
  <div id="feed" role="log" aria-live="polite" aria-label="Case replay" tabindex="0"></div>
  <footer>
   <div class="compose" aria-hidden="true"><svg><use href="#smile"/></svg><svg><use href="#folder"/></svg><svg><use href="#photo"/></svg><svg><use href="#more"/></svg><svg><use href="#expand"/></svg></div>
-  <textarea disabled aria-label="Read-only example"></textarea>
-  <button disabled>Send</button>
+  <textarea aria-label="Message draft" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
+  <button type="button" id="send">Send</button>
  </footer>
 </section>
 </main>
+<div id="shade"></div>
+<article id="record" aria-labelledby="recordTitle" inert>
+ <header><svg aria-hidden="true"><use href="#file"/></svg><h2 id="recordTitle">Patient record</h2>
+  <button id="dismiss" aria-label="Close patient record"><svg><use href="#close"/></svg></button>
+ </header>
+ <div id="notes"></div>
+</article>
+</div>
+<div role="menu" id="context" aria-label="Patient" hidden>
+ <button type="button" role="menuitem"><svg aria-hidden="true"><use href="#file"/></svg>View patient record</button>
+</div>
 <dialog aria-label="CT series">
  <form method="dialog">
   <button type="button" id="back" aria-label="Previous slice"><svg><use href="#prev"/></svg></button>

@@ -1,6 +1,6 @@
 // Handwritten walkthroughs of the public examples. The image stacks and answers
-// are shared with the task viewer. No patient records or model runs are loaded.
-const cases = [
+// are shared with the task viewer. Local walkthroughs can supply their own series.
+const cases = window.localCases || [
   {id:1, name:'Lung nodule', preview:'Checking adjacent slices', lines:[
     ['scan',0], ['volume'],
     ['patient','Could you check the spot on my chest CT?'],
@@ -60,13 +60,14 @@ const icon = name => `<svg aria-hidden="true"><use href="#${name}"/></svg>`;
 
 // Compact, original portrait icons. Their appearance is illustrative.
 function portrait(id) {
-  const n = Math.max(0,cases.findIndex(c=>c.id===id));
+  const idx = Math.max(0,cases.findIndex(c=>c.id===id));
+  const n = idx%6;
   const doc = id === 0;
-  const bg = doc ? '#7dc9ed' : ['#ffe2b1','#b8e6dd','#dcdbfc','#ffcfbf','#c9e0f5','#e1e9c4'][n];
+  const bg = doc ? '#7dc9ed' : ['#ffe2b1','#b8e6dd','#dcdbfc','#ffcfbf','#c9e0f5','#e1e9c4','#c7dcff','#ffe0eb','#bfe3f1','#f9e2c9','#caead0'][idx];
   const ink='#263348', hair=doc?'#fafbff':['#57433d','#443846','#8d6350','#352f3d','#804d3d','#d2d9e3'][n];
   const skin=doc?'#ffe2cb':['#ffdcc4','#f4c5a0','#ffe2ca','#af785c','#e7bb9a','#ffdfc2'][n];
-  const long = !doc && (n===1||n===4);
-  const specs = doc||n===2||n===5;
+  const long = !doc && (window.localCases?cases[idx].profile.sex?.startsWith('Female')||idx===8:n===1||n===4);
+  const specs = doc||idx===2||idx===5||idx===7||idx===10;
   const coat = doc ?
     '<path fill="#fff" d="M10 80q1-21 22-23h16q20 2 22 23"/><path fill="#73b1dd" d="M30 58l10 22 10-22"/><path fill="#304569" d="M36 62h8l-2 6 2 10h-8l2-10Z"/><path fill="#fff" d="M30 57l-6 9 7 2-2 5 8 7m13-23 6 9-7 2 2 5-8 7"/><path fill="#4b8cbb" d="M52 67l16-2 1 15H53Z"/>' :
     '<path fill="#e6f7ff" d="M11 80q2-21 22-22h14q20 1 22 22"/><path stroke="#77b3da" stroke-width="3" d="M19 72v8m7-14v14m7-10v10m14-10v10m7-14v14m7-8v8"/><path fill="#a3d2ec" d="M32 57q8 10 16 0l5 4-13 11-13-11Z"/>';
@@ -96,14 +97,177 @@ const rail=$('#list'), feed=$('#feed'), modal=$('dialog');
 let active, item, photo, step, timer, motion, paused, remaining=0, due=0, album, rotation=0, stamp=0;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const tick = () => performance.now();
+const localTime = () => new Intl.DateTimeFormat(undefined,{hour:'2-digit',minute:'2-digit',hourCycle:'h23',numberingSystem:'latn'}).format(new Date());
+const drafts=new Map();
+let openedAt;
+
+// These records use only the information supplied with the public task.
+const imaging = {
+  1: {study:'Chest CT',purpose:'Review both lungs for a possible nodule.',
+    sections:[['Image review',[['Coverage','Both lungs'],['Comparison','Adjacent slices in the same series']]]]},
+  4: {study:'Liver CT',purpose:'Check for another focus separate from the known liver lesion.',
+    sections:[['Prior finding',[['Site','Liver'],['Annotation','One lesion circled on the reference slice']]]]},
+  5: {study:'Abdominal CT',purpose:'Review the kidneys and pancreas after a liver finding was recorded.',
+    sections:[['Referral',[['On file','Marked liver lesion'],['Renal review','Left and right kidneys together'],['Other site','Pancreas']]]]},
+  7: {study:'Dual-phase liver CT',purpose:'Review the liver independently in each contrast phase.',
+    sections:[['Acquisition',[['Series','Two contrast phases from one patient'],['Target','One liver finding per phase']]]]},
+  8: {study:'Follow-up CT',purpose:'Locate the original lesion on the follow-up examination.',
+    sections:[['Comparison',[['Baseline','Single marked target'],['Follow-up','Use nearby anatomy to match the same lesion.']]]]},
+  9: {study:'Chest CT screening',purpose:'Check whether the marked lung nodule was visible on the earlier study.',
+    sections:[['Imaging history',[['Prior study','Earlier screening CT'],['Current study','Follow-up chest CT with the nodule marked']]]]}
+};
+const desk=$('#desk'), record=$('#record'), notes=$('#notes'), menu=$('#context');
+const narrow=matchMedia('(max-width:1030px)');
+const reading=()=>desk.classList.contains('reading');
+const code=c=>c.code||'P'+String(c.id).padStart(3,'0');
+let origin, pendingRecord, previousFocus;
+$('.me').innerHTML=portrait(0);
+$('#send').onclick=()=>$('textarea').focus();
+function note(parent,tag,text){
+  const el=document.createElement(tag);
+  el.textContent=text;
+  parent.append(el);
+  return el;
+}
+function drawRecord(){
+  const info=active.profile||imaging[active.id];
+  notes.replaceChildren();
+  const identity=note(notes,'div','');
+  identity.className='identity';
+  identity.innerHTML=portrait(active.id);
+  const title=note(identity,'div','');
+  note(title,'strong','Patient '+code(active));
+  note(title,'small',info.study);
+  if(info.age||info.sex){
+    const demo=[info.age?'Age '+info.age:'',info.sex].filter(Boolean);
+    note(title,'small',demo.map(v=>v.replace(/\.$/,'')).join(' · '));
+  }
+  note(notes,'h3','Reason for review');
+  note(notes,'p',info.purpose);
+  for(const [heading,rows] of info.sections){
+    if(!rows.length)continue;
+    note(notes,'h3',heading);
+    const list=note(notes,'dl','');
+    for(const [label,value] of rows){
+      note(list,'dt',label);
+      note(list,'dd',value);
+    }
+  }
+  note(notes,'h3','Imaging');
+  note(notes,'div','').id='series';
+  drawSeries();
+  notes.scrollTop=0;
+}
+function drawSeries(){
+  const series=$('#series');
+  if(!series||!photo?.naturalWidth||!photo.complete)return;
+  series.replaceChildren();
+  item.views.forEach((v,i)=>{
+    const button=note(series,'button','');
+    const tile=note(button,'canvas','');
+    tile.width=tile.height=216;
+    layer(tile,i,v.start);
+    note(button,'span',(item.labels?.[i]||'Axial')+' · '+v.depth.length+' views');
+    button.onclick=()=>openStack(i,v.start);
+  });
+}
+function sheetMode(){
+  $('main').inert=reading()&&narrow.matches;
+  if($('main').inert)record.setAttribute('role','dialog');
+  else record.removeAttribute('role');
+}
+narrow.onchange=sheetMode;
+function showRecord(){
+  desk.classList.add('reading');
+  record.inert=false;
+  $('#openRecord').setAttribute('aria-expanded','true');
+  drawRecord();
+  sheetMode();
+  $('#dismiss').focus({preventScroll:true});
+}
+function closeRecord(){
+  desk.classList.remove('reading');
+  record.inert=true;
+  $('#openRecord').setAttribute('aria-expanded','false');
+  sheetMode();
+  const back=previousFocus?.getClientRects().length?previousFocus:$('#openRecord');
+  back.focus({preventScroll:true});
+  previousFocus=null;
+}
+$('#dismiss').onclick=$('#shade').onclick=closeRecord;
+$('#openRecord').onclick=()=>{
+  if(reading())closeRecord();
+  else{previousFocus=$('#openRecord');showRecord()}
+};
+function hideMenu(restore=false){
+  if(menu.hidden)return;
+  menu.hidden=true;
+  origin.removeAttribute('aria-expanded');
+  if(restore)origin.focus({preventScroll:true});
+}
+function openMenu(button,x,y){
+  hideMenu();
+  origin=button;
+  origin.setAttribute('aria-expanded','true');
+  menu.hidden=false;
+  menu.style.left=Math.max(6,Math.min(x,innerWidth-menu.offsetWidth-6))+'px';
+  menu.style.top=Math.max(6,Math.min(y,innerHeight-menu.offsetHeight-6))+'px';
+  menu.firstElementChild.focus({preventScroll:true});
+}
+menu.firstElementChild.onclick=()=>{
+  const id=+origin.dataset.id;
+  previousFocus=origin;
+  hideMenu();
+  $('main').classList.remove('show');
+  if(active.id===id)showRecord();
+  else{pendingRecord=id;location.hash='t'+id}
+};
+document.addEventListener('pointerdown',e=>{if(!menu.contains(e.target))hideMenu()});
+document.addEventListener('focusin',e=>{if(!menu.contains(e.target))hideMenu()});
+document.addEventListener('keydown',e=>{
+  if(modal.open)return;
+  if(e.key==='Escape'){
+    if(!menu.hidden)hideMenu(true);
+    else if(reading())closeRecord();
+  }
+  if(e.key==='Tab'&&$('main').inert){
+    const controls=record.querySelectorAll('button');
+    if(e.shiftKey&&document.activeElement===controls[0]){e.preventDefault();controls[controls.length-1].focus()}
+    else if(!e.shiftKey&&document.activeElement===controls[controls.length-1]){e.preventDefault();controls[0].focus()}
+  }
+});
+window.addEventListener('resize',()=>hideMenu());
+$('aside').addEventListener('scroll',()=>hideMenu());
+
 
 for (const c of cases) {
   const button = document.createElement('button');
   button.dataset.id = c.id;
-  button.innerHTML = portrait(c.id)+`<div class="contact"><i>T${c.id}</i><strong>${c.name}</strong><small>${c.preview}</small></div>`;
+  button.dataset.search = [code(c), c.code||'T'+c.id, c.name, c.preview].join(' ').toLowerCase();
+  button.innerHTML = portrait(c.id)+`<div class="contact"><i>${c.code||'T'+c.id}</i><strong>${c.name}</strong><small>${c.preview}</small></div>`;
+  button.setAttribute('aria-haspopup','menu');
+  button.setAttribute('aria-controls','context');
+  button.oncontextmenu=e=>{
+    e.preventDefault();
+    const rect=button.getBoundingClientRect();
+    openMenu(button,e.clientX||rect.left+44,e.clientY||rect.top+32);
+  };
+  button.onkeydown=e=>{
+    if(e.key==='ContextMenu'||(e.shiftKey&&e.key==='F10')){
+      e.preventDefault();
+      const rect=button.getBoundingClientRect();
+      openMenu(button,rect.left+44,rect.top+32);
+    }
+  };
   button.onclick = () => {
     $('main').classList.remove('show');
-    if (active===c) { if (paused) toggle(); else if(step>=sequence().length) start(); return; }
+    if(reading())previousFocus=button;
+    if(active===c){
+      if($('#restart').disabled)return;
+      if(paused)toggle();
+      else if(step>=sequence().length)start();
+      return;
+    }
     location.hash='t'+c.id;
   };
   rail.append(button);
@@ -112,7 +276,7 @@ for (const c of cases) {
 const search=$('input');
 search.oninput=()=>{
   const s=search.value.trim().toLowerCase();
-  for(const b of rail.children) b.hidden=!b.innerText.toLowerCase().includes(s) && !b.textContent.toLowerCase().includes(s);
+  for(const b of rail.children) b.hidden=!b.dataset.search.includes(s);
   $('#empty').hidden=!!rail.querySelector('button:not([hidden])');
 };
 $('.chats').onclick=()=>search.focus();
@@ -250,30 +414,41 @@ function start(){
   paused=false;step=0;rotation=0;
   feed.replaceChildren();
   const p=document.createElement('div');
-  p.className='stamp';p.textContent='T'+active.id+' · Example';
+  p.className='stamp';p.textContent=openedAt;
   feed.append(p);feed.scrollTop=0;
   deliver();
 }
 async function loadCase(){
   const id=Number(location.hash.slice(2));
   const turn=++stamp;
+  const box=$('textarea');
+  if(active)drafts.set(active.id,box.value);
   active=cases.find(c=>c.id===id)||cases[0];
+  openedAt=localTime();
+  box.value=drafts.get(active.id)||'';
   freeze();clearInterval(motion);
   if(modal.open){album=null;modal.close()}
-  item=examples[active.id-1];
+  hideMenu();
+  item=active.study||examples[active.id-1];
   $('main').classList.remove('show');
   $('h1').textContent=active.name;
   document.title=active.name+' · Where2InspeCT';
-  $('#leave').href='./#t'+active.id;
+  if(!active.study)$('#leave').href='./#t'+active.id;
+  else $('#leave').href=$('nav a').href;
   for(const b of rail.children)b.setAttribute('aria-current',String(+b.dataset.id===active.id));
+  step=0;paused=false;
   feed.replaceChildren();
   $('#toggle').disabled=$('#restart').disabled=true;
   photo=new Image();photo.src='ct/'+active.id+'.jpg';
+  if(pendingRecord===active.id)showRecord();
+  else if(reading())drawRecord();
+  pendingRecord=null;
   try{await photo.decode()}catch{
     if(turn===stamp)feed.textContent='Unable to display this CT. Please reload the page.';
     return;
   }
   if(turn!==stamp)return;
+  if(reading())drawSeries();
   $('#toggle').disabled=$('#restart').disabled=false;
   start();
 }
@@ -281,4 +456,5 @@ $('#toggle').onclick=toggle;
 $('#restart').onclick=start;
 document.addEventListener('visibilitychange',()=>{if(document.hidden)freeze();else resume()});
 window.addEventListener('hashchange',loadCase);
+window.addEventListener('pagehide',()=>{drafts.clear();$('textarea').value='';});
 loadCase();
