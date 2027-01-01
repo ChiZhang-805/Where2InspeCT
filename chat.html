@@ -31,6 +31,10 @@ aside{min-height:0;min-width:0;background:#eceeef;border-right:1px solid #dfe1e3
 .find input{border:none;width:100%;background:transparent;outline:none;font:inherit;font-size:14px;color:#13222a}
 .find label:focus-within{box-shadow:inset 0 0 0 1px #bfc7cb;background:white}
 .find svg{height:16px;width:16px}
+#scope{display:flex;align-items:center;justify-content:space-between;gap:4px;border-bottom:1px solid #dfe2e3;padding:5px 10px}
+#scope a{display:flex;align-items:center;color:#192e36;min-height:35px;justify-content:center;min-width:35px;text-decoration:none;font-weight:600}
+#scope a:hover{color:#117563}
+#scope svg{width:17px;height:17px}
 #list button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:15px 14px}
 #list button:hover,#list button[aria-expanded=true]{background:#e1e3e4}
 #list button{-webkit-touch-callout:none;user-select:none}
@@ -46,7 +50,7 @@ aside{min-height:0;min-width:0;background:#eceeef;border-right:1px solid #dfe1e3
 #empty{padding:0 18px;color:var(--subtle)}
 section{display:grid;grid-template-rows:68px minmax(0,1fr) auto;min-width:0;min-height:0}
 header{display:flex;align-items:center;gap:12px;border-bottom:1px solid #dedfe1;padding:0 22px 0 26px;background:#f6f6f6}
-h1{font-size:17px;font-weight:600;line-height:1.2;margin:0}
+h1{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:17px;font-weight:600;line-height:1.2;margin:0}
 .tools{display:flex;gap:4px;margin-left:auto;color:#42494f;align-items:center}
 .tools button:hover,.tools a:hover,#mobile:hover{background:#e6e8e9;border-radius:5px}
 .tools svg{width:19px;height:19px}
@@ -178,6 +182,11 @@ dialog canvas{width:min(630px,93vw,78vh);border-radius:0;touch-action:pan-y}
 </nav>
 <aside>
  <div class="find"><label><svg><use href="#search"/></svg><input type="search" aria-label="Search cases" placeholder="Search" autocomplete="off"></label></div>
+ <div id="scope" hidden>
+  <a id="previousTask" aria-label="Previous task"><svg><use href="#prev"/></svg></a>
+  <a id="taskTitle"></a>
+  <a id="nextTask" aria-label="Next task"><svg><use href="#next"/></svg></a>
+ </div>
  <div id="list"></div>
  <p id="empty" hidden>No matching cases</p>
 </aside>
@@ -220,7 +229,7 @@ dialog canvas{width:min(630px,93vw,78vh);border-radius:0;touch-action:pan-y}
  </form>
  <canvas width="576" height="576"></canvas>
 </dialog>
-<script src="viewer.js?replays"></script>
-<script src="chat.js?records"></script>
+<script src="viewer.js?cases"></script>
+<script src="chat.js?tasks"></script>
 </body>
 </html>

@@ -48,6 +48,8 @@ tbody th{font-size:17px;letter-spacing:-.015em;white-space:nowrap}
 td{color:var(--slate)}
 td:last-child{padding-block:7px}
 #score,.score{color:var(--sea);width:15%;text-align:center;white-space:nowrap;font-weight:650}
+#score{white-space:normal;text-wrap:balance;overflow-wrap:anywhere}
+#score[aria-sort="descending"]::after{content:"\00a0↑"}
 .links{justify-content:flex-end;gap:2px}
 .links a{display:grid;place-items:center;width:39px;height:40px;color:#171b20}
 .links a:hover{color:var(--sea)}
@@ -118,15 +120,15 @@ td:last-child{padding-block:7px}
  <h1>Leaderboard</h1>
  <div class="tasks" role="navigation" aria-label="Rank by task">
    <a href="#overall" aria-current="page" aria-label="Aggregate · Overall ranking"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21v-9h6v9m0 0V4h6v17m0 0V9h6v12M2 21h20"/></svg>Aggregate</a>
-   <a href="#t1" aria-label="Task 1 · Detect · Detection"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3M5.5 12q6.5-8.5 13 0-6.5 8.5-13 0Z"/><circle cx="12" cy="12" r="1.2"/></svg>Detect</a>
-   <a href="#t2" aria-label="Task 2 · Locate · Localization"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></svg>Locate</a>
-   <a href="#t3" aria-label="Task 3 · Count · Regional counting"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h15M4 15h15M10 3 7 21M17 3l-3 18"/></svg>Count</a>
-   <a href="#t4" aria-label="Task 4 · Find · Additional lesion search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg>Find</a>
-   <a href="#t5" aria-label="Task 5 · Screen · Organ search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v6l-4 4m4-4 4 4M9.6 8C9 5.8 7.4 6 6.3 7.7 4.6 10.6 2.7 14.5 2.4 18c-.3 3.8 3 3 6.1 1.2 1.1-.7 1.4-1.5 1.4-3.8v-3.6M14.4 8c.6-2.2 2.2-2 3.3-.3 1.7 2.9 3.6 6.8 3.9 10.3.3 3.8-3 3-6.1 1.2-1.1-.7-1.4-1.5-1.4-3.8v-3.6"/></svg>Screen</a>
-   <a href="#t6" aria-label="Task 6 · Measure · Diameter measurement"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 16 13-13a1.4 1.4 0 0 1 2 0l3 3a1.4 1.4 0 0 1 0 2L8 21a1.4 1.4 0 0 1-2 0l-3-3a1.4 1.4 0 0 1 0-2ZM6 13l2 2m1-5 2 2m1-5 2 2m1-5 2 2"/></svg>Measure</a>
-   <a href="#t7" aria-label="Task 7 · Pinpoint · Dual-phase localization"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 8 10-5 10 5-10 5L2 8Zm0 5 10 5 10-5M2 17l10 5 10-5"/></svg>Pinpoint</a>
-   <a href="#t8" aria-label="Task 8 · Track · Lesion tracking"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="5" r="2.6"/><circle cx="19" cy="19" r="2.6"/><path d="M8 5h9a3.5 3.5 0 0 1 0 7H7a3.5 3.5 0 0 0 0 7h9"/></svg>Track</a>
-   <a href="#t9" aria-label="Task 9 · Backtrack · Nodule history"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v5h5m-4.8 0a9 9 0 1 1 1 6M12 7v5l3.5 2"/></svg>Backtrack</a>
+   <a href="#find" aria-label="Find · Find distinct lesions"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg>Find</a>
+   <a href="#survey" aria-label="Survey · Review each listed organ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3M5.5 12q6.5-8.5 13 0-6.5 8.5-13 0Z"/><circle cx="12" cy="12" r="1.2"/></svg>Survey</a>
+   <a href="#verify" aria-label="Verify · Check candidate lung nodules"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m7 12 3.5 3.5L17 9"/></svg>Verify</a>
+   <a href="#map" aria-label="Map · Enclose all tumor tissue in a 3D box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10"/></svg>Map</a>
+   <a href="#handoff" aria-label="Handoff · Select a key image"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-file"/></svg>Handoff</a>
+   <a href="#rebuild" aria-label="Rebuild · Reconstruct contours from selected slices"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 8 10-5 10 5-10 5L2 8Zm0 5 10 5 10-5M2 17l10 5 10-5"/></svg>Rebuild</a>
+   <a href="#compare" aria-label="Compare · Select and measure the largest marked lesion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 16 13-13a1.4 1.4 0 0 1 2 0l3 3a1.4 1.4 0 0 1 0 2L8 21a1.4 1.4 0 0 1-2 0l-3-3a1.4 1.4 0 0 1 0-2ZM6 13l2 2m1-5 2 2m1-5 2 2m1-5 2 2"/></svg>Compare</a>
+   <a href="#phase" aria-label="Phase · Locate a lesion in the requested acquisition"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></svg>Phase</a>
+   <a href="#link" aria-label="Link · Match lesions across scans"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="5" r="2.6"/><circle cx="19" cy="19" r="2.6"/><path d="M8 5h9a3.5 3.5 0 0 1 0 7H7a3.5 3.5 0 0 0 0 7h9"/></svg>Link</a>
  </div>
  <table aria-label="Where2InspeCT leaderboard">
   <thead>
@@ -235,29 +237,32 @@ td:last-child{padding-block:7px}
  </table>
 </main>
 <script>
-// One row per method ID, in T1–T9 order. Publish only full-task scores, with null for missing tasks.
+// Store scores in tab order, from Find to Link. A missing task has a null score.
 const scores = {};
-const metrics = ['Avg. rank', 'mBA', 'Hit rate', 'Accuracy', 'F1@1', 'F1', 'MAE (mm)', 'Hit rate', 'SR10', 'BA'];
+const metrics = [
+  'Avg. rank', 'Unmarked lesion F1', 'Unmarked organ F1', 'Candidate MCC',
+  '3D box IoU', 'Relative key image area', 'Held-out contour Dice',
+  'Largest site and diameter accuracy', 'Target acquisition hit', 'Unlinked identity SR10'
+];
 
 function standings(ids, task) {
   const value = (id, t) => scores[id]?.[t - 1];
   const tasks = metrics.slice(1).map((_, i) => i + 1);
   const eligible = ids.filter(id => (task ? [task] : tasks).every(t => Number.isFinite(value(id, t))));
-  const sign = t => t === 6 || t === 0 ? 1 : -1;
 
-  // Tied methods share the mean of the positions they occupy, as in the paper.
+  // Higher scores rank first in every task. Ties share the mean position.
   function midrank(id, t) {
     let rank = 1;
     for (const other of eligible) {
-      const diff = sign(t) * (value(other, t) - value(id, t));
-      if (diff < 0) rank++;
+      const diff = value(other, t) - value(id, t);
+      if (diff > 0) rank++;
       else if (diff === 0 && other !== id) rank += 0.5;
     }
     return rank;
   }
   const list = eligible.map(id => ({
     id, score: task ? value(id, task) : tasks.reduce((sum, t) => sum + midrank(id, t), 0) / tasks.length
-  })).sort((a, b) => sign(task) * (a.score - b.score));
+  })).sort((a, b) => task ? b.score - a.score : a.score - b.score);
   list.forEach((entry, i) => {
     entry.rank = i && list[i - 1].score === entry.score ? list[i - 1].rank : i + 1;
   });
@@ -275,8 +280,9 @@ function showTask() {
     else tab.removeAttribute('aria-current');
   });
   header.textContent = metrics[task];
-  header.setAttribute('aria-sort', task === 0 || task === 6 ? 'ascending' : 'descending');
-  const digits = task === 0 ? 1 : task === 6 ? 2 : 3;
+  header.setAttribute('aria-sort', task ? 'descending' : 'ascending');
+  header.title = task ? 'Higher scores rank first' : 'Lowest average rank across all nine tasks ranks first';
+  const digits = task ? 3 : 1;
   for (const {id, score, rank} of standings([...rows.keys()], task)) {
     const row = rows.get(id);
     row.querySelector('.rank').textContent = rank === undefined ? '' : String(rank);

@@ -1,69 +1,370 @@
-// Handwritten walkthroughs of the public examples. The image stacks and answers
-// are shared with the task viewer. Local walkthroughs can supply their own series.
-const cases = window.localCases || [
-  {id:1, name:'Lung nodule', preview:'Checking adjacent slices', lines:[
-    ['scan',0], ['volume'],
-    ['patient','Could you check the spot on my chest CT?'],
-    ['doctor','I see a small round opacity. Do you have the slices on either side of it?'],
-    ['patient','Yes, they’re in the same series.'],
-    ['detail',0,7],
-    ['doctor','The spot remains visible across adjacent slices. I would report a nodule.']
-  ]},
-  {id:4, name:'Liver lesions', preview:'Searching beyond the mark', lines:[
-    ['scan',0], ['volume'],
-    ['doctor','There’s a circled finding. Is this the one that has already been recorded?'],
-    ['patient','Yes. Could you check the rest of the liver?'],
-    ['doctor','I’ll follow it through nearby slices first so I don’t count it twice.'],
-    ['detail',0,4],
-    ['doctor','There’s a separate focus at a different depth. I’ll mark its centre.']
-  ]},
-  {id:5, name:'Abdominal review', preview:'Checking the remaining organs', lines:[
-    ['scan',0], ['volume'],
-    ['doctor','I see the mark in the liver. Which other organs were you asked to have reviewed?'],
-    ['patient','The kidneys and the pancreas.'],
-    ['detail',0,5],
-    ['doctor','I found a kidney lesion. I’ll check the pancreas separately.'],
-    ['doctor','I don’t see a pancreatic lesion. I’ll report the kidneys first.']
-  ]},
-  {id:7, name:'Contrast phases', preview:'One finding in each phase', lines:[
-    ['scan',0],
-    ['doctor','I see a liver finding in the first phase. Was a second phase acquired?'],
-    ['patient','Yes. This is the other series.'],
-    ['scan',1],
-    ['doctor','I’ll check it independently. A point in the first volume can land in a different place in the second.'],
-    ['detail',1,6],
-    ['doctor','I can mark a point in each phase. The first set of coordinates is for the first scan.']
-  ]},
-  {id:8, name:'Lesion follow-up', preview:'Matching the original lesion', lines:[
-    ['scan',0],
-    ['doctor','Which finding should I follow?'],
-    ['patient','The one circled on the first scan. I have the follow-up here.'],
-    ['scan',1],
-    ['doctor','I’ll compare the surrounding anatomy before choosing among the nearby findings.'],
-    ['detail',1,5],
-    ['doctor','I found the corresponding lesion on the follow-up. Its centre has shifted slightly.']
-  ]},
-  {id:9, name:'Nodule history', preview:'New or previously visible?', lines:[
-    ['scan',1],
-    ['patient','Is this nodule new?'],
-    ['doctor','I can see the marked nodule, but this scan alone can’t tell me when it appeared. Do you have an earlier CT?'],
-    ['patient','Yes. This was my first screening scan.'],
-    ['scan',0],
-    ['doctor','The two scans cover slightly different areas. I’ll compare the same part of the lung.'],
-    ['detail',0,6],
-    ['doctor','The nodule was already visible on the earlier scan.']
-  ]}
-];
+// Each conversation belongs to exactly one task. Only the CT and alias can be
+// shared with a different task. The messages illustrate a review, not a model run.
+const walkthroughs = {
+  Find: {
+    nodule:['Lung nodule','Checking adjacent slices',
+      'Could you look at the spot on my chest scan?',
+      'Do you have the slices on either side of it?',
+      'Yes, I sent the whole series.',
+      ['review',0,.707],
+      'I can follow the spot across several slices. I’ll mark it once and finish checking the other lung.'],
+    chest:['Two nearby levels','Separating adjacent findings',
+      'There’s a mark on one slice. Does it extend to the next one?',
+      'I’ll check how its centre moves through the stack.',
+      ['review',0,.455],
+      'There’s a second focus at a different depth. Its centre is also farther across the image.',
+      ['review',0,.406],
+      'I’ll report the two centres separately.'],
+    clear:['Screening CT','A search without an initial mark',
+      'No one marked a spot on the scan. Can you still check it?',
+      'Yes. I’ll review both lungs before deciding whether to place a mark.',
+      ['review',0,.46],
+      'Would you mark anything in the upper part?',
+      ['review',0,.73],
+      'I don’t find a nodule that meets the criteria for a mark.'],
+    trio:['Chest series','Following the search past one finding',
+      'Could you look beyond the middle of the scan?',
+      'I’ll start with the middle finding, then work towards each end.',
+      ['review',0,.588],
+      'Are the other spots part of the same one?',
+      ['review',0,.44],
+      'The other two have separate centres at different depths. I’ll include all three.']
+  },
+  Survey: {
+    organs:['Abdominal review','Looking beyond a liver finding',
+      'The spot in my liver is already marked.',
+      'Which other organs were on the request?',
+      'Both kidneys and the pancreas.',
+      ['review',0,.62],
+      'I found a kidney lesion as well. I’ll record one decision for the kidneys together and another for the pancreas.'],
+    pancreas:['Pancreatic finding','Checking the other organs',
+      'The pancreas was highlighted on this image.',
+      'I’ll keep that finding on the list and check both kidneys before moving to the liver.',
+      ['review',0,.4388],
+      'Did you find anything in either of those?',
+      'Only the pancreas has a finding to report in this series.'],
+    kidney:['Kidney review','One decision for both sides',
+      'Could you double-check the rest of this abdominal CT?',
+      'I see the kidney finding. I’ll check the opposite side as well.',
+      ['review',0,.4264],
+      'What about the liver and pancreas?',
+      'I checked each separately. I’ll mark just the kidney entry as positive.'],
+    survey:['Three organs','Completing the referral list',
+      'Here is the scan with the liver finding circled.',
+      'I’ll check the kidneys next and keep the pancreas on the list.',
+      ['review',0,.465],
+      'Were there any other findings?',
+      'Yes. I’ll record a finding for each of the three organs.']
+  },
+  Verify: {
+    six:['Chest review','Six marks from a detector',
+      'The software circled six spots. Are all of them nodules?',
+      'I’ll check each mark against the adjacent slices. C and F are at similar depths.',
+      ['review',0,.707],
+      'Does that mean they’re the same spot?',
+      'Their positions differ. C matches the nodule, while F misses it. I’ll reject the other four marks too.'],
+    trio:['Overlapping levels','Two flags at a similar depth',
+      'Could you check the two flags near the same slice?',
+      'I’ll compare C and E first. They’re far apart across the image.',
+      ['review',0,.71],
+      'E matches a nodule. C does not. Let me check the marks closer to the middle.',
+      ['review',0,.588],
+      'B and D also match separate nodules. I’ll keep those two along with E.'],
+    clear:['Six alerts','Testing every candidate',
+      'Do the six alerts mean you have to pick one?',
+      'No. I can reject all six if none matches a nodule.',
+      ['review',0,.51],
+      'Could you also check the one near the end?',
+      ['review',0,.838],
+      'I checked F and the other five. None of these candidates matches a reference nodule.'],
+    chest:['Candidate list','Checking the detector’s coverage',
+      'Is every finding on the scan in this list?',
+      'The list contains six proposed sites. I’ll judge each one at its own location.',
+      ['review',0,.458],
+      'What about a nodule away from these marks?',
+      'I would record it in a full search. Of these six candidates, only B matches.']
+  },
+  Map: {
+    renal:['Both kidneys','Fitting one review volume',
+      'Is the circle enough to show the whole area?',
+      'It gives me one starting point. I’ll check the other kidney and the slices beyond the mark.',
+      ['review',0,.574],
+      'Would the smaller spots be left out?',
+      'I’ll extend the box across both sides and through the full depth of the marked tissue.',
+      ['result',0,.647]],
+    hepatic:['Liver extent','Including separated foci',
+      'Could one box include all the liver findings?',
+      'I’ll start at the largest focus and look for smaller ones farther away.',
+      ['review',0,.39],
+      'There’s a separate focus near this end. I’ll also check the far boundary.',
+      ['result',0,.88],
+      'The box needs to span more than half the scan depth.'],
+    pancreas:['Pancreatic extent','Checking both ends of a lesion',
+      'Can you show how far the pancreatic finding extends?',
+      'I’ll check both sides of the marked slice to find the first and last involved planes.',
+      ['review',0,.3055],
+      'Will the box be as wide as the entire pancreas?',
+      'I’ll use the outermost tumour points along each axis.',
+      ['result',0,.4277]],
+    kidney:['Renal volume','Checking the edge of the box',
+      'The marked slice shows a large area. Is that enough to set the edges?',
+      'The widest point can be on a different slice. I’ll check the outline above and below.',
+      ['review',0,.3382],
+      'Does it continue much farther?',
+      ['result',0,.5931],
+      'It extends from about 17% to 63% of the scan depth. I’ll include that entire range.']
+  },
+  Handoff: {
+    hepatic:['Liver review','Selecting a single image',
+      'I can bring one image to my next visit. Which one should I use?',
+      'I’ll look for the slice with the greatest combined area across the liver findings.',
+      ['review',0,.5838],
+      'Is it the slice through the marked point?',
+      'The combined area peaks a few slices away. I’ll select that image.',
+      ['result',0,.7064]],
+    kidney:['Renal handoff','A broad central section',
+      'Could you choose one slice for the kidney review?',
+      'I’ll compare the area near the centre with the sections on either side.',
+      ['review',0,.3382],
+      'The section gets wider and then narrows. The peak is near 43% of the way through the scan.',
+      ['result',0,.4264]],
+    renal:['Kidney findings','Adding separate areas',
+      'There are several spots. Which slice shows the most?',
+      'I’ll add the tumour areas on each slice across both kidneys.',
+      ['review',0,.7085],
+      'Is this the one you would send?',
+      'A slightly earlier slice has a larger combined area. I’ll send that one.',
+      ['result',0,.6472]],
+    pancreas:['Pancreas review','Comparing neighbouring sections',
+      'Can you pick just one pancreatic image?',
+      'I’ll check the planes on either side of the centre of the finding.',
+      ['review',0,.3944],
+      'These sections look close in size. How do you decide?',
+      'I’ll choose the section with the greatest traced area, at a depth of 0.4277.',
+      ['result',0,.4277]]
+  },
+  Rebuild: {
+    pancreas:['Pancreas contours','Four traces across one lesion',
+      'Can you estimate the full shape from just a few outlines?',
+      'I’ll check one end first, then move towards the middle.',
+      ['trace',0],['trace',1],
+      'The area has tripled. I’ll trace the other side of the centre.',
+      ['trace',2],
+      'That section is almost as wide. I’ll save the last trace for the far edge.',
+      ['trace',3]],
+    renal:['Kidney contours','A sharp increase in area',
+      'Which four slices would help you trace the kidney findings?',
+      'I’ll start where several small regions are visible.',
+      ['trace',0],
+      'I’ll take the next outline closer to the large focus.',
+      ['trace',1],['trace',2],
+      'The area is still substantial. I’ll use the remaining trace near the other end.',
+      ['trace',3]],
+    kidney:['Renal outline','Following the change in shape',
+      'How can you tell where the mass starts to widen?',
+      'I’ll take a section near the edge and compare it with one farther in.',
+      ['trace',0],['trace',1],
+      'The area is increasing. Let’s follow it past the centre.',
+      ['trace',2],['trace',3],
+      'The fourth section narrows again. I’ll reconstruct between these planes.'],
+    hepatic:['Liver contours','Sampling distant regions',
+      'Will four slices cover the separate liver spots?',
+      'I’ll spread them across the scan, starting at the smaller focus.',
+      ['trace',0],['trace',1],
+      'The next two should include the larger area and its far edge.',
+      ['trace',2],['trace',3],
+      'I’ll check how well that reconstruction fits the slices we left out.']
+  },
+  Compare: {
+    gland:['Pancreatic lesions','Comparing two diameters',
+      'Which of the two findings measures longer?',
+      'I’ll measure A and B on their own widest slices.',
+      ['review',0,.484],
+      'A measures 24.4 mm. I’ll move through B to find its longest line.',
+      ['result',0,.5088],
+      'B spans 47.0 mm. I’ll return both endpoints on that slice.'],
+    renal:['Renal measurements','Beyond the first measurement',
+      'One measurement is already on the chart. Is it the largest?',
+      'The marked measurement for B is 8.8 mm. I’ll compare it with the other four.',
+      ['review',0,.5736],
+      'What about E on the other side?',
+      ['result',0,.6472],
+      'E measures 112.0 mm across its longest axial section. That’s the largest.'],
+    hepatic:['Six liver sites','Comparing distant slices',
+      'Which liver spot has the longest diameter?',
+      'A measures 42.4 mm. I also need to check F on a different slice.',
+      ['review',0,.655],
+      'Does the earlier measurement for D change that?',
+      'D spans 21.6 mm. F spans 87.4 mm and exceeds the other five.',
+      ['result',0,.7258]],
+    caliper:['Close measurements','A difference of 1.1 mm',
+      'These kidney findings look very similar in size.',
+      'A measures 27.2 mm and B measures 31.9 mm. I’ll check C on the next few planes.',
+      ['review',0,.6577],
+      'Can you show where you put the endpoints?',
+      ['result',0,.6868],
+      'C measures 33.0 mm. It edges out B by 1.1 mm.']
+  },
+  Phase: {
+    contrast:['First acquisition','Reviewing the first phase',
+      'I have two sets of liver images.',
+      'I’ll use this second set for context. Could you send the first phase as well?',
+      ['scan',0],
+      'Do you want me to point to the same spot?',
+      'I’ll check the first image directly and place a point inside a visible liver lesion there.',
+      ['result',0,.4793]],
+    second:['Second acquisition','Checking a different phase',
+      'This is the first series from the scan.',
+      'Could I see the second acquisition? That’s the one I need to mark.',
+      ['scan',1],
+      'I’ll compare the outline of the liver before choosing a location.',
+      ['result',1,.3308],
+      'The point I’ve marked is about a third of the way through the second scan.'],
+    first:['Paired liver CT','Returning to the first series',
+      'Here’s the second phase. Should I also send the first?',
+      'Yes. I need the first acquisition to place the mark.',
+      ['scan',0],
+      'Do the slice numbers line up?',
+      'There are 84 slices in the first scan and 82 in the second. I’ll locate the finding on the first scan itself.',
+      ['result',0,.5059]],
+    paired:['Contrast review','Choosing the target series',
+      'I sent the first liver series. Can you use that one?',
+      'It helps me find the region. I still need to mark the second series.',
+      ['scan',1],
+      'What if a different spot is clearer here?',
+      'I can mark a lesion visible in this phase. I’ll use this point near the middle of the scan.',
+      ['result',1,.514]]
+  },
+  Link: {
+    baseline:['Follow-up CT','Keeping four identities separate',
+      'The earlier scan has four marks.',
+      'Could I see the follow-up series to match them?',
+      ['scan',1],
+      'I can match A first. I’ll look for B at a different depth.',
+      ['result',1,.385],
+      'How will you tell the last two apart?',
+      'I’ll compare their positions relative to nearby structures and assign each a different centre.',
+      ['result',1,.475]],
+    close:['Adjacent lesions','Three sites at a similar depth',
+      'These three marks are close together.',
+      'Please send the follow-up. I’ll check the spacing between A, B and C.',
+      ['scan',1],
+      'Can they all appear on one preview image?',
+      'Yes. Their depths are close, so I’ll also compare their positions within the slice.',
+      ['result',1,.694]],
+    distant:['Distant finding','Looking away from the cluster',
+      'Three marks seem to be near one end of the scan.',
+      'Could I compare the full follow-up series?',
+      ['scan',1],
+      'I found the group around A, C and D. I still need to check the opposite end for B.',
+      ['result',1,.0941],
+      'B is separate. I’ll return the four centres in the original label order.'],
+    follow:['Repeat examination','Separating A from D',
+      'Here is the earlier study with the four sites.',
+      'I’ll need the new scan as well. A and D start at similar depths.',
+      ['scan',1],
+      'Are they still close together?',
+      'They share a follow-up slice but have different positions across it.',
+      ['result',1,.4897],
+      'I’ll keep both matches and check B and C at their own levels.']
+  }
+};
+
+// Spoken messages and image requests have independent timing.
+const speakers = {
+  Find:     {nodule:'pdpd',chest:'pddd',clear:'pdpd',trio:'pdpd'},
+  Survey:   {organs:'pdpd',pancreas:'pdpd',kidney:'pdpd',survey:'pdpd'},
+  Verify:   {six:'pdpd',trio:'pddd',clear:'pdpd',chest:'pdpd'},
+  Map:      {renal:'pdpd',hepatic:'pddd',pancreas:'pdpd',kidney:'pdpd'},
+  Handoff:  {hepatic:'pdpd',kidney:'pdd',renal:'pdpd',pancreas:'pdpd'},
+  Rebuild:  {pancreas:'pddd',renal:'pddd',kidney:'pddd',hepatic:'pddd'},
+  Compare:  {gland:'pddd',renal:'pdpd',hepatic:'pdpd',caliper:'pdpd'},
+  Phase:    {contrast:'pdpd',second:'pddd',first:'pdpd',paired:'pdpd'},
+  Link:     {baseline:'pddpd',close:'pdpd',distant:'pddd',follow:'pdpdd'}
+};
+const local=Array.isArray(window.localCases);
+function taskIndex(){
+  if(local)return null;
+  const param=new URLSearchParams(location.search).get('task');
+  const legacy=location.hash.match(/^#t([1-9])$/);
+  // Older bookmarks used a task fragment without a case key.
+  const n=param??legacy?.[1]??'9';
+  if(!/^[1-9]$/.test(n)||!tasks[Number(n)-1]){
+    location.replace('./#tasks');
+    throw new Error('Unknown task');
+  }
+  return Number(n);
+}
+const taskId=taskIndex();
+const group=local?null:tasks[taskId-1];
+
+function replay(key,index){
+  const task=group.title;
+  const src=scans[key], study=example(group,key);
+  const [name,preview,...script]=walkthroughs[task][key];
+  const lines=[['scan',task==='Phase'?1-src.phase.destination:0]];
+  if(study.views.length===1)lines.push(['volume']);
+  let spoken=0;
+  for(const entry of script){
+    if(typeof entry==='string'){
+      const who=speakers[task][key][spoken++];
+      if(!who)throw new Error('Missing speaker for '+key);
+      lines.push([who==='d'?'doctor':'patient',entry]);
+    }else{
+      const [kind,i,z]=entry;
+      if(kind==='trace'){
+        const trace=study.contours[i];
+        lines.push(['trace',0,nearest(study.views[0],trace.depth),trace]);
+      }else if(kind==='scan')lines.push(entry);
+      else lines.push([kind==='result'?'result':'detail',i,nearest(study.views[i],z)]);
+    }
+  }
+  const labels=study.labels;
+  const field=task==='Find'||task==='Verify'?'Chest CT':task==='Link'?'Follow-up CT':
+    task==='Phase'?'Dual-phase liver CT':'Abdominal CT';
+  const notes=[['Task','T'+taskId+' · '+task]];
+  if(labels)notes.push(['Series',labels.join(' / ')]);
+  if(task==='Phase')notes.push(['Requested series',labels[src.phase.destination]]);
+  if(task==='Survey')notes.push(['Review','Kidneys, liver and pancreas']);
+  if(task==='Verify')notes.push(['Candidate sites','A through F']);
+  if(['Handoff','Map','Rebuild'].includes(task))notes.push(['Target organ',src.extent.organ]);
+  if(task==='Compare')notes.push(['Marked lesions',String(src.compare.marks.length)]);
+  if(task==='Link')notes.push(['Baseline sites',String(src.link.marks.length)]);
+  const profile={study:field,purpose:preview,sections:[['Image review',notes]]};
+  return {id:index+1,key,name,preview,lines,study,profile,code:src.code};
+}
+const cases=local?window.localCases:group.cases.map(replay);
+const caseHash=c=>local?'t'+c.id:c.key;
+const selectCase=id=>{
+  const target=cases.find(c=>c.id===id);
+  if(target)location.hash=caseHash(target);
+};
+if(!local){
+  const scope=document.querySelector('#scope');
+  scope.hidden=false;
+  const label=document.querySelector('#taskTitle');
+  label.textContent='T'+taskId+' · '+group.title;
+  label.href='./#t'+taskId;
+  const jump=(selector,id)=>{
+    const link=document.querySelector(selector);
+    link.href='chat.html?task='+id;
+    link.title='T'+id+' · '+tasks[id-1].title;
+    link.setAttribute('aria-label',link.title);
+  };
+  jump('#previousTask',taskId>1?taskId-1:tasks.length);
+  jump('#nextTask',taskId<tasks.length?taskId+1:1);
+}
 
 const $ = selector => document.querySelector(selector);
 const icon = name => `<svg aria-hidden="true"><use href="#${name}"/></svg>`;
 
 // Compact, original portrait icons. Their appearance is illustrative.
 function portrait(id) {
-  const idx = Math.max(0,cases.findIndex(c=>c.id===id));
+  const position=Math.max(0,cases.findIndex(c=>c.id===id));
+  const idx=local?position:Number(cases[position].code.slice(1))-1;
   const n = idx%6;
   const doc = id === 0;
-  const bg = doc ? '#7dc9ed' : ['#ffe2b1','#b8e6dd','#dcdbfc','#ffcfbf','#c9e0f5','#e1e9c4','#c7dcff','#ffe0eb','#bfe3f1','#f9e2c9','#caead0'][idx];
+  const bg = doc ? '#7dc9ed' : ['#ffe2b1','#b8e6dd','#dcdbfc','#ffcfbf','#c9e0f5','#e1e9c4','#c7dcff','#ffe0eb','#bfe3f1','#f9e2c9','#caead0'][idx%11];
   const ink='#263348', hair=doc?'#fafbff':['#57433d','#443846','#8d6350','#352f3d','#804d3d','#d2d9e3'][n];
   const skin=doc?'#ffe2cb':['#ffdcc4','#f4c5a0','#ffe2ca','#af785c','#e7bb9a','#ffdfc2'][n];
   const long = !doc && (window.localCases?cases[idx].profile.sex?.startsWith('Female')||idx===8:n===1||n===4);
@@ -101,21 +402,6 @@ const localTime = () => new Intl.DateTimeFormat(undefined,{hour:'2-digit',minute
 const drafts=new Map();
 let openedAt;
 
-// These records use only the information supplied with the public task.
-const imaging = {
-  1: {study:'Chest CT',purpose:'Review both lungs for a possible nodule.',
-    sections:[['Image review',[['Coverage','Both lungs'],['Comparison','Adjacent slices in the same series']]]]},
-  4: {study:'Liver CT',purpose:'Check for another focus separate from the known liver lesion.',
-    sections:[['Prior finding',[['Site','Liver'],['Annotation','One lesion circled on the reference slice']]]]},
-  5: {study:'Abdominal CT',purpose:'Review the kidneys and pancreas after a liver finding was recorded.',
-    sections:[['Referral',[['On file','Marked liver lesion'],['Renal review','Left and right kidneys together'],['Other site','Pancreas']]]]},
-  7: {study:'Dual-phase liver CT',purpose:'Review the liver independently in each contrast phase.',
-    sections:[['Acquisition',[['Series','Two contrast phases from one patient'],['Target','One liver finding per phase']]]]},
-  8: {study:'Follow-up CT',purpose:'Locate the original lesion on the follow-up examination.',
-    sections:[['Comparison',[['Baseline','Single marked target'],['Follow-up','Use nearby anatomy to match the same lesion.']]]]},
-  9: {study:'Chest CT screening',purpose:'Check whether the marked lung nodule was visible on the earlier study.',
-    sections:[['Imaging history',[['Prior study','Earlier screening CT'],['Current study','Follow-up chest CT with the nodule marked']]]]}
-};
 const desk=$('#desk'), record=$('#record'), notes=$('#notes'), menu=$('#context');
 const narrow=matchMedia('(max-width:1030px)');
 const reading=()=>desk.classList.contains('reading');
@@ -137,7 +423,7 @@ function fields(parent,rows){
   }
 }
 function drawRecord(){
-  const info=active.profile||imaging[active.id];
+  const info=active.profile;
   notes.replaceChildren();
   const identity=note(notes,'div','');
   identity.className='identity';
@@ -237,7 +523,7 @@ menu.firstElementChild.onclick=()=>{
   hideMenu();
   $('main').classList.remove('show');
   if(active.id===id)showRecord();
-  else{pendingRecord=id;location.hash='t'+id}
+  else{pendingRecord=id;selectCase(id)}
 };
 document.addEventListener('pointerdown',e=>{if(!menu.contains(e.target))hideMenu()});
 document.addEventListener('focusin',e=>{if(!menu.contains(e.target))hideMenu()});
@@ -260,7 +546,7 @@ $('aside').addEventListener('scroll',()=>hideMenu());
 for (const c of cases) {
   const button = document.createElement('button');
   button.dataset.id = c.id;
-  button.dataset.search = [code(c), c.code||'T'+c.id, c.name, c.preview].join(' ').toLowerCase();
+  button.dataset.search = [code(c), local?c.code:group.title, c.name, c.preview].join(' ').toLowerCase();
   button.innerHTML = portrait(c.id)+`<div class="contact"><strong>${c.name}</strong><small>${c.preview}</small></div>`;
   button.setAttribute('aria-haspopup','menu');
   button.setAttribute('aria-controls','context');
@@ -285,7 +571,7 @@ for (const c of cases) {
       else if(step>=sequence().length)start();
       return;
     }
-    location.hash='t'+c.id;
+    selectCase(c.id);
   };
   rail.append(button);
 }
@@ -312,16 +598,17 @@ function updateControl() {
   button.setAttribute('aria-label',button.title);
 }
 
-function layer(canvas, scan, slice){
+function layer(canvas, scan, slice, overlay){
   const size=canvas.width;
   const view=item.views[scan];
   // Keep the actual CT field of view; reuse the given marks from the task viewer.
-  drawSlice(canvas,photo,item,scan,slice,Math.min(size,size*view.aspect));
+  const shown=overlay?.outline?{...item,contours:[overlay]}:item;
+  drawSlice(canvas,photo,shown,scan,slice,Math.min(size,size*view.aspect),!!overlay);
   canvas.removeAttribute('aria-valuenow');
 }
-function openStack(scan,slice,fromRecord=false) {
+function openStack(scan,slice,fromRecord=false,overlay=null) {
   modal.classList.toggle('from-record',fromRecord);
-  album={scan,slice,resume:!paused,fromRecord};
+  album={scan,slice,resume:!paused,fromRecord,overlay};
   if(album.resume) toggle();
   modal.showModal();changeSlice(0);
 }
@@ -332,7 +619,7 @@ function changeSlice(delta) {
     : (album.slice+v.depth.length+delta)%v.depth.length;
   const label=item.labels?.[album.scan]||'CT';
   $('#count').textContent=label+'  ·  '+(album.slice+1)+' / '+v.depth.length;
-  layer($('dialog canvas'),album.scan,album.slice);
+  layer($('dialog canvas'),album.scan,album.slice,album.overlay);
   if(album.fromRecord){
     const row=$('#series').children[album.scan];
     row.children[album.slice].scrollIntoView({block:'nearest',inline:'nearest'});
@@ -362,8 +649,8 @@ $('dialog canvas').onpointerup=e=>{
 };
 modal.onclose=()=>{if(album?.resume && paused) toggle();album=null;};
 
-function media(kind,scan,plane) {
-  const is3D=kind==='volume',detail=kind==='detail';
+function media(kind,scan,plane,trace) {
+  const is3D=kind==='volume',detail=kind==='detail'||kind==='result'||kind==='trace';
   const frame=document.createElement(is3D?'div':'button');
   frame.className=is3D?'volume':'film';
   const c=document.createElement('canvas');
@@ -373,7 +660,8 @@ function media(kind,scan,plane) {
   if(is3D){
     frame.setAttribute('role','img');
     frame.setAttribute('aria-label','Rotating CT projection');
-    const render=()=>c.getContext('2d').drawImage(photo,rotation%4*192,864+Math.floor(rotation/4)*192,192,192,0,0,384,384);
+    const side=item.views[0].tile||192, offset=(item.views[0].tile||288)*3;
+    const render=()=>c.getContext('2d').drawImage(photo,rotation%4*side,offset+Math.floor(rotation/4)*side,side,side,0,0,384,384);
     render();
     clearInterval(motion);
     if(!reduced.matches)motion=setInterval(()=>{
@@ -385,24 +673,26 @@ function media(kind,scan,plane) {
     const index=plane??item.views[scan].start;
     const label=item.labels?.[scan]||'CT';
     frame.setAttribute('aria-label','Open '+label+' slices');
-    layer(c,scan,index);
+    const overlay=trace||kind==='result';
+    layer(c,scan,index,overlay);
     badge.innerHTML=icon('stack')+(detail?'Review':(item.labels?label+' · ':'')+item.views[scan].depth.length);
-    frame.onclick=()=>openStack(scan,index);
+    if(trace)badge.textContent='z '+trace.depth.toFixed(4)+' · '+trace.area.toFixed(1)+' mm²';
+    frame.onclick=()=>openStack(scan,index,false,overlay);
   }
   return frame;
 }
 function deliver(){
   const lines=sequence();
   if(step>=lines.length || paused)return;
-  const [kind,body,plane]=lines[step++];
-  const doctor=['detail','doctor','answer'].includes(kind);
+  const [kind,body,plane,trace]=lines[step++];
+  const doctor=['detail','doctor','answer','result','trace'].includes(kind);
   const row=document.createElement('div');
   row.className='msg'+(doctor?' doctor':'');
   row.innerHTML=portrait(doctor?0:active.id);
-  if(['volume','scan','detail'].includes(kind))row.append(media(kind,body,plane));
+  if(['volume','scan','detail','result','trace'].includes(kind))row.append(media(kind,body,plane,trace));
   else{
     const text=document.createElement('div');text.className='bubble';
-    text.textContent=kind==='answer'?'Answer · '+body:body;row.append(text);
+    text.textContent=kind==='answer'?(item.answerLabel||'Answer')+' · '+body:body;row.append(text);
   }
   const follow=feed.scrollHeight-feed.scrollTop-feed.clientHeight<72;
   feed.append(row);
@@ -416,7 +706,7 @@ function readTime(kind, body, next) {
   const reading = next==='doctor' || next==='detail';
   if (kind==='scan') return reading ? 7800 : 5500;
   if (kind==='volume') return 6800;
-  if (kind==='detail') return 7200;
+  if (['detail','trace','result'].includes(kind)) return 7200;
   const count=body.trim().split(/\s+/).length;
   const pauses=(body.match(/[,.;?!]/g)||[]).length;
   const text=1850+count*305+pauses*240;
@@ -452,27 +742,29 @@ function start(){
   deliver();
 }
 async function loadCase(){
-  const id=Number(location.hash.slice(2));
+  const requested=location.hash.slice(1);
   const turn=++stamp;
   const box=$('textarea');
   if(active)drafts.set(active.id,box.value);
-  active=cases.find(c=>c.id===id)||cases[0];
+  active=cases.find(c=>caseHash(c)===requested)||cases[0];
+  if(!local && (requested!==active.key||!location.search))
+    history.replaceState(null,'','?task='+taskId+'#'+active.key);
   openedAt=localTime();
   box.value=drafts.get(active.id)||'';
   freeze();clearInterval(motion);
   if(modal.open){album=null;modal.close()}
   hideMenu();
-  item=active.study||examples[active.id-1];
+  item=active.study;
   $('main').classList.remove('show');
-  $('h1').textContent=active.name;
-  document.title=active.name+' · Where2InspeCT';
-  if(!active.study)$('#leave').href='./#t'+active.id;
+  $('h1').textContent=(local?'':'T'+taskId+' · ')+active.name;
+  document.title=active.name+(local?'':' · '+group.title)+' · Where2InspeCT';
+  if(!local)$('#leave').href='./#t'+taskId;
   else $('#leave').href=$('nav a').href;
   for(const b of rail.children)b.setAttribute('aria-current',String(+b.dataset.id===active.id));
   step=0;paused=false;
   feed.replaceChildren();
   $('#toggle').disabled=$('#restart').disabled=true;
-  photo=new Image();photo.src='ct/'+active.id+'.jpg';
+  photo=new Image();photo.src='ct/'+(local?active.id+'.jpg':item.file);
   if(pendingRecord===active.id)showRecord();
   else if(reading())drawRecord();
   pendingRecord=null;
