@@ -2,7 +2,7 @@
 
 [Explore the nine tasks](https://chizhang-805.github.io/SeekCT/#tasks) · [Download page](https://chizhang-805.github.io/SeekCT/download.html)
 
-SeekCT studies how models search for and track lesions in 3D CT scans. Each example shows a question alongside selected views from the training split. Drag the slice slider to browse a scan, or rotate the volume beside it. Blue marks indicate the finding given in the question. Select **Show reference** to reveal the answer and its gold marker.
+SeekCT studies how models search for and track lesions in 3D CT scans. Each example pairs a question with selected views from the training split. Drag horizontally on an image or focus it and use the arrow keys to browse slices or rotate a projection. A blue circle marks a finding supplied in the question.
 
 ## Local preview
 
