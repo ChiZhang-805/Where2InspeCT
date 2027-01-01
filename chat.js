@@ -262,7 +262,7 @@ for (const c of cases) {
   const button = document.createElement('button');
   button.dataset.id = c.id;
   button.dataset.search = [code(c), c.code||'T'+c.id, c.name, c.preview].join(' ').toLowerCase();
-  button.innerHTML = portrait(c.id)+`<div class="contact"><i>${c.code||'T'+c.id}</i><strong>${c.name}</strong><small>${c.preview}</small></div>`;
+  button.innerHTML = portrait(c.id)+`<div class="contact"><strong>${c.name}</strong><small>${c.preview}</small></div>`;
   button.setAttribute('aria-haspopup','menu');
   button.setAttribute('aria-controls','context');
   button.oncontextmenu=e=>{
