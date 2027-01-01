@@ -229,8 +229,8 @@ details[open] summary{color:var(--sea)}
    <div class="split">
     <h2>About Where2InspeCT</h2>
     <div class="copy">
-     <p>A referral mentions a liver lesion. The same scan also shows a kidney lesion. Finding both requires the agent to keep looking after it confirms the first finding.</p>
-     <p>Where2InspeCT tests how medical agents decide what evidence to seek next. An agent starts with a clinical question and a 3D CT overview. Each new view or measurement can change where it looks, what it reports and when it stops.</p>
+     <p>A referral mentions a liver lesion. A second lesion in the kidney could go unnoticed if the reader stops after confirming the first.</p>
+     <p>Where2InspeCT tests how medical agents decide what evidence to seek next in a 3D CT scan. On the same case, we can reveal a finding before the agent starts looking or after it has chosen its views. This lets us measure how the finding influences the search itself and the final interpretation.</p>
     </div>
    </div>
    <ul class="figures">
@@ -249,7 +249,7 @@ details[open] summary{color:var(--sea)}
    <div class="eval">
     <div>
      <h3>How does a review work?</h3>
-     <p class="copy">Each task allows two to four requests. The agent can inspect a region, open a slice or request a contour. We vary when it receives information such as a measurement or an index of prior reports.</p>
+     <p class="copy">The agent starts with a clinical question and an overview of the scan. Depending on the task, it has two to four requests to inspect regions, open slices or trace contours. Each result can guide the next request.</p>
     </div>
     <div>
      <h3>How are the splits defined?</h3>
@@ -275,7 +275,7 @@ details[open] summary{color:var(--sea)}
    </details>
    <details>
      <summary>Where do the examples come from?</summary>
-     <p>The examples use selected CT images from the training set. <a href="https://github.com/ChiZhang-805/Where2InspeCT#image-credits">Image credits</a></p>
+     <p>The examples use CT images and annotations from the training datasets. <a href="https://github.com/ChiZhang-805/Where2InspeCT#image-credits">Image credits</a></p>
    </details>
   </div>
  </section>

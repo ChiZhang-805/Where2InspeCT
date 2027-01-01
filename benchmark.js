@@ -5,12 +5,12 @@ const counts = { train:2783, dev:702, test:10577, patients:4207, scans:4824 };
 // a stable scan key connects its question, images, reference and replay.
 const tasks = [
   {
-    title:'Find', metric:'Unmarked lesion F1',
+    title:'Find', metric:'Unmarked lesion micro F1',
     cases:['nodule','chest','clear','trio'],
     question:'Review both lungs on the chest CT. Use up to two closer views to check possible nodules across adjacent slices. Mark the centre of each distinct nodule once, or report none.'
   },
   {
-    title:'Survey', metric:'Unmarked organ F1',
+    title:'Survey', metric:'Unmarked organ micro F1',
     cases:['organs','pancreas','kidney','survey'],
     question:'The circle marks a known liver lesion. Review both kidneys, the liver and the pancreas for lesions. You have four closer views to divide among them. Report one decision for each organ, counting the kidneys together.'
   },
