@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Leaderboard · Where2InspeCT</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%230b2034'/%3E%3Ccircle cx='20' cy='20' r='12' fill='none' stroke='%2389d6df' stroke-width='3'/%3E%3Cpath stroke='white' stroke-width='3' d='M17 20h6M20 17v6'/%3E%3C/svg%3E">
+<style>
+:root{--ink:#10182c;--slate:#344258;--muted:#586779;--sea:#086779;--rule:#d9e1e8;--header:clamp(66px,4.16vw,94px);}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:white;font:17px/1.65 "Segoe UI",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,figure,ul,ol{margin:0}
+a{color:inherit;text-decoration:none;touch-action:manipulation;transition:color .16s,background-color .16s,border-color .16s}
+a:focus-visible{outline:3px solid #1481ae;outline-offset:4px}
+a:hover{color:var(--sea)}
+svg{display:block;flex:none}
+.i{width:1em;height:1em;fill:currentColor}
+.inline{display:inline-flex;align-items:center;gap:.46em;white-space:nowrap}
+.top{position:sticky;top:0;z-index:10;height:var(--header);display:flex;align-items:center;justify-content:space-between;padding:0 2.15vw 0 1.72vw;background:rgba(255,255,255,.986);border-bottom:1px solid #d7dde5}
+.brand{font-size:clamp(22px,1.48vw,34px);font-weight:750;letter-spacing:-.026em;color:var(--slate);gap:.58em}
+.brand svg{width:1.26em;height:1.26em}
+nav,.tasks,.links{display:flex;align-items:center}
+nav{gap:clamp(21px,2.38vw,58px);font-size:clamp(16px,1.105vw,24px)}
+nav a{min-height:44px}
+main{width:min(1200px,92%);margin:clamp(30px,4.5vw,70px) auto 64px}
+h1{font-size:clamp(36px,3.4vw,54px);font-weight:750;line-height:1.15;letter-spacing:-.045em}
+.tasks{justify-content:space-between;gap:6px;color:var(--slate);font-weight:550;font-size:16px;margin:26px 0 22px}
+.tasks a{display:flex;align-items:center;justify-content:center;min-height:46px;gap:.44em;border-bottom:2px solid transparent}
+.tasks svg{width:1.16em;height:1.16em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tasks [aria-current]{color:var(--sea);border-color:currentColor;font-weight:700}
+table{width:100%;border-collapse:collapse;text-align:left;line-height:1.45;font-size:16px;font-variant-numeric:tabular-nums}
+thead{border-block:1px solid var(--slate);color:var(--slate);font-size:15px}
+th,td{padding:13px 10px}
+th{font-weight:650}
+tr>:first-child{width:7%;padding-left:0;text-align:center}
+tr>:last-child{padding-right:0}
+thead th:last-child{text-align:center;width:122px}
+tbody tr{border-bottom:1px solid var(--rule)}
+tbody tr:hover{background:#f8fbfc}
+tbody th{font-size:17px;letter-spacing:-.015em;white-space:nowrap}
+td{color:var(--slate)}
+td:last-child{padding-block:7px}
+#score,.score{color:var(--sea);width:15%;text-align:center;white-space:nowrap;font-weight:650}
+.links{justify-content:flex-end;gap:2px}
+.links a{display:grid;place-items:center;width:39px;height:40px;color:#171b20}
+.links a:hover{color:var(--sea)}
+.links svg{width:20px;height:20px;transition:transform .15s}
+.links a:hover svg,.links a:focus-visible svg{transform:scale(1.13)}
+.links .hf{width:24px;height:22px}
+.links .arxiv{height:21px}
+.links .file{color:#a12827}
+@media(max-width:1020px){
+ th,td{padding-inline:8px}table{font-size:15px}tbody th{font-size:16px}
+ tr>:nth-child(3){display:none}
+}
+@media(max-width:1050px){
+ .tasks{display:grid;grid-template-columns:repeat(5,1fr);gap:2px 12px;margin:18px 0 20px}
+ .tasks a{justify-self:center}
+}
+@media(max-width:680px){
+ .top{padding-inline:5vw}.brand{font-size:min(5.6vw,22px);gap:.36em}
+ nav{font-size:15px;gap:16px}nav .i{display:none}
+ main{width:94%}
+ tr>:nth-child(4){display:none}
+ h1{margin-inline:2vw}
+ .tasks{font-size:14px;gap:2px 4px}
+ th,td{padding-inline:3px}th[scope=col]{font-size:13px}
+ tbody th,td{font-size:14px}
+ .links{gap:0}.links a{width:34px;height:44px}
+ thead th:last-child{width:102px}
+ .links svg{width:18px;height:18px}.links .hf{width:21px}
+}
+@media(max-width:500px){
+ .tasks{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px 1px;font-size:clamp(11px,3.05vw,14px);margin:18px 0}
+ .tasks a{flex-direction:column;gap:3px;justify-self:stretch;padding-block:5px}
+ .tasks svg{width:18px;height:18px}
+ tr>:first-child{width:10%}
+ #score,.score{width:23%}
+}
+@media(max-width:390px){
+ nav{gap:10px;font-size:14px}.brand{font-size:5vw}
+ th[scope=col]{font-size:12px}
+ tbody th,td{font-size:13px}
+ .links a{width:29px}
+ thead th:last-child{width:87px}
+}
+@media(prefers-reduced-motion:reduce){.links svg{transition:none}}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="i-home" viewBox="0 0 24 24"><path d="M1 10 11 1.8a1.6 1.6 0 0 1 2 0L23 10a1.55 1.55 0 0 1-1 2.75h-1.6V21a1 1 0 0 1-1 1H15v-7H9v7H4.6a1 1 0 0 1-1-1v-8.25H2A1.55 1.55 0 0 1 1 10Z"/></symbol>
+ <symbol id="i-download" viewBox="0 0 24 24"><path d="M9.8 1h4.4v9H19l-7 7.2L5 10h4.8zM2 15h3v4h14v-4h3v5q0 2-2 2H4q-2 0-2-2z"/></symbol>
+ <symbol id="i-file" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" d="M5 2h9l5 5v15H5zM13 2v6h6M8 12h8M8 16h8"/></symbol>
+</svg>
+<header class="top">
+ <a href="./" class="brand inline" aria-label="Where2InspeCT">
+  <svg viewBox="0 0 48 48" aria-hidden="true">
+   <defs><radialGradient id="gradient" cx=".29" cy=".19" r=".85"><stop stop-color="#30546b"/><stop offset=".65" stop-color="#0d2335"/><stop offset="1" stop-color="#060f1d"/></radialGradient></defs>
+   <circle cx="24" cy="24" r="23.4" fill="url(#gradient)"/>
+   <g fill="none" stroke="#8cd5df" stroke-width="2.3"><circle cx="24" cy="24" r="15.2" stroke-dasharray="33 5 17 6 29 6" transform="rotate(-28 24 24)"/><path d="M24 4v9m0 22v9M4 24h8m24 0h8" stroke-width="1.5"/></g>
+   <path fill="#e9fcff" d="M21.7 14.5c-3.1 0-8.4 9.3-7.6 14.8.3 2.2 3.2 2 7.8-.5 1.1-.6 1.1-3 1.1-6.8 0-4.4.6-7.5-1.3-7.5Zm4.6 0c3.1 0 8.4 9.3 7.6 14.8-.3 2.2-3.2 2-7.8-.5C25 28.2 25 25.8 25 22c0-4.4-.6-7.5 1.3-7.5Z"/>
+   <circle cx="29" cy="23" r="2.3" fill="#04889e"/>
+  </svg>Where2InspeCT
+ </a>
+ <nav aria-label="Main">
+  <a class="inline" href="./"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg>Home</a>
+  <a class="inline" href="download.html"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg>Download</a>
+ </nav>
+</header>
+<main>
+ <h1>Leaderboard</h1>
+ <div class="tasks" role="navigation" aria-label="Rank by task">
+   <a href="#overall" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21v-9h6v9m0 0V4h6v17m0 0V9h6v12M2 21h20"/></svg>Overall</a>
+   <a href="#t1" aria-label="Task 1 · Detect · Detection"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3M5.5 12q6.5-8.5 13 0-6.5 8.5-13 0Z"/><circle cx="12" cy="12" r="1.2"/></svg>Detect</a>
+   <a href="#t2" aria-label="Task 2 · Locate · Localization"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></svg>Locate</a>
+   <a href="#t3" aria-label="Task 3 · Count · Regional counting"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h15M4 15h15M10 3 7 21M17 3l-3 18"/></svg>Count</a>
+   <a href="#t4" aria-label="Task 4 · Find · Additional lesion search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg>Find</a>
+   <a href="#t5" aria-label="Task 5 · Organs · Organ search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v6l-4 4m4-4 4 4M9.6 8C9 5.8 7.4 6 6.3 7.7 4.6 10.6 2.7 14.5 2.4 18c-.3 3.8 3 3 6.1 1.2 1.1-.7 1.4-1.5 1.4-3.8v-3.6M14.4 8c.6-2.2 2.2-2 3.3-.3 1.7 2.9 3.6 6.8 3.9 10.3.3 3.8-3 3-6.1 1.2-1.1-.7-1.4-1.5-1.4-3.8v-3.6"/></svg>Organs</a>
+   <a href="#t6" aria-label="Task 6 · Measure · Diameter measurement"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 16 13-13a1.4 1.4 0 0 1 2 0l3 3a1.4 1.4 0 0 1 0 2L8 21a1.4 1.4 0 0 1-2 0l-3-3a1.4 1.4 0 0 1 0-2ZM6 13l2 2m1-5 2 2m1-5 2 2m1-5 2 2"/></svg>Measure</a>
+   <a href="#t7" aria-label="Task 7 · Phases · Dual-phase localization"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 8 10-5 10 5-10 5L2 8Zm0 5 10 5 10-5M2 17l10 5 10-5"/></svg>Phases</a>
+   <a href="#t8" aria-label="Task 8 · Track · Lesion tracking"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="5" r="2.6"/><circle cx="19" cy="19" r="2.6"/><path d="M8 5h9a3.5 3.5 0 0 1 0 7H7a3.5 3.5 0 0 0 0 7h9"/></svg>Track</a>
+   <a href="#t9" aria-label="Task 9 · History · Nodule history"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v5h5m-4.8 0a9 9 0 1 1 1 6M12 7v5l3.5 2"/></svg>History</a>
+ </div>
+ <table aria-label="Where2InspeCT leaderboard">
+  <thead>
+   <tr><th scope="col">Rank</th><th scope="col">Method</th><th scope="col">Approach</th><th scope="col">Publication</th><th id="score" scope="col" aria-live="polite">Avg. rank</th><th scope="col">Links</th></tr>
+  </thead>
+  <tbody>
+   <tr data-id="rad">
+    <td class="rank"></td><th scope="row">M3D-RAD</th>
+    <td>3D visual question answering</td><td>NeurIPS 2025</td>
+    <td class="score"></td>
+    <td><div class="links">
+     <a href="https://github.com/Tang-xiaoxiao/3D-RAD" target="_blank" rel="noopener noreferrer" aria-label="M3D-RAD on GitHub" title="GitHub"><svg class="i github" aria-hidden="true"><use href="icons.svg#i-github"/></svg></a>
+     <a href="https://huggingface.co/Tang-xiaoxiao/M3D-RAD" target="_blank" rel="noopener noreferrer" aria-label="M3D-RAD on Hugging Face" title="Hugging Face"><svg class="i hf" aria-hidden="true"><use href="icons.svg#i-hf"/></svg></a>
+     <a href="https://arxiv.org/abs/2506.11147" target="_blank" rel="noopener noreferrer" aria-label="M3D-RAD on arXiv" title="arXiv"><svg class="i arxiv" aria-hidden="true"><use href="icons.svg#i-arxiv"/></svg></a>
+    </div></td>
+   </tr>
+   <tr data-id="cti">
+    <td class="rank"></td><th scope="row">CTInstruct</th>
+    <td>Hybrid ResNet–ViT encoder</td><td>AAAI 2026</td>
+    <td class="score"></td>
+    <td><div class="links">
+     <a href="https://github.com/ljy19970415/CTInstruct" target="_blank" rel="noopener noreferrer" aria-label="CTInstruct on GitHub" title="GitHub"><svg class="i github" aria-hidden="true"><use href="icons.svg#i-github"/></svg></a>
+     <a href="https://huggingface.co/JiayuLei/CTInstruct" target="_blank" rel="noopener noreferrer" aria-label="CTInstruct on Hugging Face" title="Hugging Face"><svg class="i hf" aria-hidden="true"><use href="icons.svg#i-hf"/></svg></a>
+     <a href="https://ojs.aaai.org/index.php/AAAI/article/view/37517" target="_blank" rel="noopener noreferrer" aria-label="CTInstruct on AAAI Proceedings" title="AAAI Proceedings"><svg class="i file" aria-hidden="true"><use href="#i-file"/></svg></a>
+    </div></td>
+   </tr>
+   <tr data-id="omni">
+    <td class="rank"></td><th scope="row">OmniCT-3B</th>
+    <td>Slice and volume fusion</td><td>ICLR 2026</td>
+    <td class="score"></td>
+    <td><div class="links">
+     <a href="https://github.com/alibaba-damo-academy/OmniCT" target="_blank" rel="noopener noreferrer" aria-label="OmniCT-3B on GitHub" title="GitHub"><svg class="i github" aria-hidden="true"><use href="icons.svg#i-github"/></svg></a>
+     <a href="https://huggingface.co/Alibaba-DAMO-Academy/OmniCT-3B" target="_blank" rel="noopener noreferrer" aria-label="OmniCT-3B on Hugging Face" title="Hugging Face"><svg class="i hf" aria-hidden="true"><use href="icons.svg#i-hf"/></svg></a>
+     <a href="https://arxiv.org/abs/2602.16110" target="_blank" rel="noopener noreferrer" aria-label="OmniCT-3B on arXiv" title="arXiv"><svg class="i arxiv" aria-hidden="true"><use href="icons.svg#i-arxiv"/></svg></a>
+    </div></td>
+   </tr>
+   <tr data-id="photon">
+    <td class="rank"></td><th scope="row">Photon-S1</th>
+    <td>Variable-length visual tokens</td><td>ICLR 2026</td>
+    <td class="score"></td>
+    <td><div class="links">
+     <a href="https://github.com/alibaba-damo-academy/Photon" target="_blank" rel="noopener noreferrer" aria-label="Photon-S1 on GitHub" title="GitHub"><svg class="i github" aria-hidden="true"><use href="icons.svg#i-github"/></svg></a>
+     <a href="https://huggingface.co/Alibaba-DAMO-Academy/Photon-S1" target="_blank" rel="noopener noreferrer" aria-label="Photon-S1 on Hugging Face" title="Hugging Face"><svg class="i hf" aria-hidden="true"><use href="icons.svg#i-hf"/></svg></a>
+     <a href="https://arxiv.org/abs/2603.25155" target="_blank" rel="noopener noreferrer" aria-label="Photon-S1 on arXiv" title="arXiv"><svg class="i arxiv" aria-hidden="true"><use href="icons.svg#i-arxiv"/></svg></a>
+    </div></td>
+   </tr>
+   <tr data-id="mvr">
+    <td class="rank"></td><th scope="row">MedVLM-R1</th>
+    <td>Language-guided visual reasoning</td><td>MICCAI 2025</td>
+    <td class="score"></td>
+    <td><div class="links">
+     <a href="https://github.com/JZPeterPan/MedVLM-R1" target="_blank" rel="noopener noreferrer" aria-label="MedVLM-R1 on GitHub" title="GitHub"><svg class="i github" aria-hidden="true"><use href="icons.svg#i-github"/></svg></a>
+     <a href="https://huggingface.co/JZPeterPan/MedVLM-R1" target="_blank" rel="noopener noreferrer" aria-label="MedVLM-R1 on Hugging Face" title="Hugging Face"><svg class="i hf" aria-hidden="true"><use href="icons.svg#i-hf"/></svg></a>
+     <a href="https://arxiv.org/abs/2502.19634" target="_blank" rel="noopener noreferrer" aria-label="MedVLM-R1 on arXiv" title="arXiv"><svg class="i arxiv" aria-hidden="true"><use href="icons.svg#i-arxiv"/></svg></a>
+    </div></td>
+   </tr>
+   <tr data-id="medr1">
+    <td class="rank"></td><th scope="row">Med-R1 (CT)</th>
+    <td>Reward-guided reasoning</td><td>IEEE TMI 2026</td>
+    <td class="score"></td>
+    <td><div class="links">
+     <a href="https://github.com/Yuxiang-Lai117/Med-R1" target="_blank" rel="noopener noreferrer" aria-label="Med-R1 (CT) on GitHub" title="GitHub"><svg class="i github" aria-hidden="true"><use href="icons.svg#i-github"/></svg></a>
+     <a href="https://huggingface.co/yuxianglai117/Med-R1/tree/main/Qwen_2.5_3B_nothink/VQA_CT" target="_blank" rel="noopener noreferrer" aria-label="Med-R1 (CT) on Hugging Face" title="Hugging Face"><svg class="i hf" aria-hidden="true"><use href="icons.svg#i-hf"/></svg></a>
+     <a href="https://arxiv.org/abs/2503.13939" target="_blank" rel="noopener noreferrer" aria-label="Med-R1 (CT) on arXiv" title="arXiv"><svg class="i arxiv" aria-hidden="true"><use href="icons.svg#i-arxiv"/></svg></a>
+    </div></td>
+   </tr>
+   <tr data-id="syn">
+    <td class="rank"></td><th scope="row">MedVLSynther</th>
+    <td>Training on generated questions</td><td>ICLR 2026</td>
+    <td class="score"></td>
+    <td><div class="links">
+     <a href="https://github.com/UCSC-VLAA/MedVLSynther" target="_blank" rel="noopener noreferrer" aria-label="MedVLSynther on GitHub" title="GitHub"><svg class="i github" aria-hidden="true"><use href="icons.svg#i-github"/></svg></a>
+     <a href="https://huggingface.co/MedVLSynther/MedVLSynther-3B-RL_13K" target="_blank" rel="noopener noreferrer" aria-label="MedVLSynther on Hugging Face" title="Hugging Face"><svg class="i hf" aria-hidden="true"><use href="icons.svg#i-hf"/></svg></a>
+     <a href="https://arxiv.org/abs/2510.25867" target="_blank" rel="noopener noreferrer" aria-label="MedVLSynther on arXiv" title="arXiv"><svg class="i arxiv" aria-hidden="true"><use href="icons.svg#i-arxiv"/></svg></a>
+    </div></td>
+   </tr>
+   <tr data-id="mgr">
+    <td class="rank"></td><th scope="row">MedGRPO</th>
+    <td>Multi-task video reasoning</td><td>CVPR 2026</td>
+    <td class="score"></td>
+    <td><div class="links">
+     <a href="https://github.com/UII-AI/MedGRPO-Code" target="_blank" rel="noopener noreferrer" aria-label="MedGRPO on GitHub" title="GitHub"><svg class="i github" aria-hidden="true"><use href="icons.svg#i-github"/></svg></a>
+     <a href="https://huggingface.co/UII-AI/uAI-NEXUS-MedVLM-1.0a-7B-RL" target="_blank" rel="noopener noreferrer" aria-label="MedGRPO on Hugging Face" title="Hugging Face"><svg class="i hf" aria-hidden="true"><use href="icons.svg#i-hf"/></svg></a>
+     <a href="https://arxiv.org/abs/2512.06581" target="_blank" rel="noopener noreferrer" aria-label="MedGRPO on arXiv" title="arXiv"><svg class="i arxiv" aria-hidden="true"><use href="icons.svg#i-arxiv"/></svg></a>
+    </div></td>
+   </tr>
+   <tr data-id="rax">
+    <td class="rank"></td><th scope="row">MedRAX (CT)</th>
+    <td>Graph-based tool selection</td><td>ICML 2025</td>
+    <td class="score"></td>
+    <td><div class="links">
+     <a href="https://github.com/bowang-lab/MedRAX" target="_blank" rel="noopener noreferrer" aria-label="MedRAX (CT) on GitHub" title="GitHub"><svg class="i github" aria-hidden="true"><use href="icons.svg#i-github"/></svg></a>
+     <a href="https://arxiv.org/abs/2502.02673" target="_blank" rel="noopener noreferrer" aria-label="MedRAX (CT) on arXiv" title="arXiv"><svg class="i arxiv" aria-hidden="true"><use href="icons.svg#i-arxiv"/></svg></a>
+    </div></td>
+   </tr>
+   <tr data-id="gaze">
+    <td class="rank"></td><th scope="row">GAZE (CT)</th>
+    <td>Iterative image inspection</td><td>AIiH 2026</td>
+    <td class="score"></td>
+    <td><div class="links">
+     <a href="https://github.com/liamchalcroft/gaze" target="_blank" rel="noopener noreferrer" aria-label="GAZE (CT) on GitHub" title="GitHub"><svg class="i github" aria-hidden="true"><use href="icons.svg#i-github"/></svg></a>
+     <a href="https://arxiv.org/abs/2605.00876" target="_blank" rel="noopener noreferrer" aria-label="GAZE (CT) on arXiv" title="arXiv"><svg class="i arxiv" aria-hidden="true"><use href="icons.svg#i-arxiv"/></svg></a>
+    </div></td>
+   </tr>
+  </tbody>
+ </table>
+</main>
+<script>
+// One row per method ID, in T1–T9 order. Publish only full-task scores, with null for missing tasks.
+const scores = {};
+const metrics = ['Avg. rank', 'mBA', 'Hit rate', 'Accuracy', 'F1@1', 'F1', 'MAE (mm)', 'Hit rate', 'SR10', 'BA'];
+
+function standings(ids, task) {
+  const value = (id, t) => scores[id]?.[t - 1];
+  const tasks = metrics.slice(1).map((_, i) => i + 1);
+  const eligible = ids.filter(id => (task ? [task] : tasks).every(t => Number.isFinite(value(id, t))));
+  const sign = t => t === 6 || t === 0 ? 1 : -1;
+
+  // Tied methods share the mean of the positions they occupy, as in the paper.
+  function midrank(id, t) {
+    let rank = 1;
+    for (const other of eligible) {
+      const diff = sign(t) * (value(other, t) - value(id, t));
+      if (diff < 0) rank++;
+      else if (diff === 0 && other !== id) rank += 0.5;
+    }
+    return rank;
+  }
+  const list = eligible.map(id => ({
+    id, score: task ? value(id, task) : tasks.reduce((sum, t) => sum + midrank(id, t), 0) / tasks.length
+  })).sort((a, b) => sign(task) * (a.score - b.score));
+  list.forEach((entry, i) => {
+    entry.rank = i && list[i - 1].score === entry.score ? list[i - 1].rank : i + 1;
+  });
+  return list.concat(ids.filter(id => !eligible.includes(id)).map(id => ({id})));
+}
+
+const tabs = [...document.querySelectorAll('.tasks a')];
+const body = document.querySelector('tbody');
+const rows = new Map([...body.rows].map(row => [row.dataset.id, row]));
+const header = document.querySelector('#score');
+function showTask() {
+  const task = Math.max(0, tabs.findIndex(tab => tab.hash === location.hash.toLowerCase()));
+  tabs.forEach((tab, i) => {
+    if (i === task) tab.setAttribute('aria-current', 'page');
+    else tab.removeAttribute('aria-current');
+  });
+  header.textContent = metrics[task];
+  header.setAttribute('aria-sort', task === 0 || task === 6 ? 'ascending' : 'descending');
+  const digits = task === 0 ? 1 : task === 6 ? 2 : 3;
+  for (const {id, score, rank} of standings([...rows.keys()], task)) {
+    const row = rows.get(id);
+    row.querySelector('.rank').textContent = rank ?? '';
+    row.querySelector('.score').textContent = score === undefined ? '' : score.toFixed(digits);
+    body.append(row);
+  }
+}
+window.addEventListener('hashchange', showTask);
+showTask();
+</script>
+</body>
+</html>
