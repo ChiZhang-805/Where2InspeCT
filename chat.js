@@ -129,29 +129,29 @@ function note(parent,tag,text){
   parent.append(el);
   return el;
 }
+function fields(parent,rows){
+  const list=note(parent,'dl','');
+  for(const [label,value] of rows){
+    note(list,'dt',label);
+    note(list,'dd',value);
+  }
+}
 function drawRecord(){
   const info=active.profile||imaging[active.id];
   notes.replaceChildren();
   const identity=note(notes,'div','');
   identity.className='identity';
-  identity.innerHTML=portrait(active.id);
-  const title=note(identity,'div','');
-  note(title,'strong','Patient '+code(active));
-  note(title,'small',info.study);
-  if(info.age||info.sex){
-    const demo=[info.age?'Age '+info.age:'',info.sex].filter(Boolean);
-    note(title,'small',demo.map(v=>v.replace(/\.$/,'')).join(' · '));
-  }
-  note(notes,'h3','Reason for review');
-  note(notes,'p',info.purpose);
+  fields(identity,[['Patient ID',code(active)],['Study',info.study]]);
+  identity.insertAdjacentHTML('beforeend',portrait(active.id));
+  const details=[];
+  if(info.age)details.push(['Age',info.age.replace(/\.$/,'')]);
+  if(info.sex)details.push(['Sex',info.sex.replace(/\.$/,'')]);
+  details.push(['Indication',info.purpose]);
+  fields(notes,details);
   for(const [heading,rows] of info.sections){
     if(!rows.length)continue;
     note(notes,'h3',heading);
-    const list=note(notes,'dl','');
-    for(const [label,value] of rows){
-      note(list,'dt',label);
-      note(list,'dd',value);
-    }
+    fields(notes,rows);
   }
   note(notes,'h3','Imaging');
   note(notes,'div','').id='series';
@@ -163,12 +163,30 @@ function drawSeries(){
   if(!series||!photo?.naturalWidth||!photo.complete)return;
   series.replaceChildren();
   item.views.forEach((v,i)=>{
-    const button=note(series,'button','');
-    const tile=note(button,'canvas','');
-    tile.width=tile.height=216;
-    layer(tile,i,v.start);
-    note(button,'span',(item.labels?.[i]||'Axial')+' · '+v.depth.length+' views');
-    button.onclick=()=>openStack(i,v.start);
+    const label=item.labels?.[i]||'CT';
+    const row=note(series,'div','');
+    row.className='strip';
+    row.setAttribute('role','group');
+    row.setAttribute('aria-label',label);
+    v.depth.forEach((_,slice)=>{
+      const button=note(row,'button','');
+      button.setAttribute('aria-label',label+' slice '+(slice+1));
+      const tile=note(button,'canvas','');
+      tile.width=tile.height=240;
+      layer(tile,i,slice);
+      button.onclick=()=>openStack(i,slice,true);
+    });
+    // Native swipes and horizontal trackpads already scroll in the right direction.
+    row.addEventListener('wheel',e=>{
+      if(e.ctrlKey||e.shiftKey||Math.abs(e.deltaX)>=Math.abs(e.deltaY))return;
+      const distance=e.deltaMode===1?e.deltaY*18:e.deltaMode===2?e.deltaY*row.clientWidth:e.deltaY;
+      const end=row.scrollWidth-row.clientWidth;
+      if((distance<0&&row.scrollLeft<=1)||(distance>0&&row.scrollLeft>=end-1))return;
+      e.preventDefault();
+      // A single coarse wheel event advances at most one frame.
+      const stride=row.children[1].offsetLeft-row.children[0].offsetLeft;
+      row.scrollLeft+=Math.sign(distance)*Math.min(Math.abs(distance),stride);
+    },{passive:false});
   });
 }
 function sheetMode(){
@@ -302,17 +320,24 @@ function layer(canvas, scan, slice){
   drawSlice(canvas,photo,item,scan,slice,Math.min(size,size*view.aspect));
   canvas.removeAttribute('aria-valuenow');
 }
-function openStack(scan,slice) {
-  album={scan,slice,resume:!paused};
+function openStack(scan,slice,fromRecord=false) {
+  modal.classList.toggle('from-record',fromRecord);
+  album={scan,slice,resume:!paused,fromRecord};
   if(album.resume) toggle();
   modal.showModal();changeSlice(0);
 }
 function changeSlice(delta) {
   const v=item.views[album.scan];
-  album.slice=(album.slice+v.depth.length+delta)%v.depth.length;
+  album.slice=album.fromRecord
+    ? Math.min(v.depth.length-1,Math.max(0,album.slice+delta))
+    : (album.slice+v.depth.length+delta)%v.depth.length;
   const label=item.labels?.[album.scan]||'CT';
   $('#count').textContent=label+'  ·  '+(album.slice+1)+' / '+v.depth.length;
   layer($('dialog canvas'),album.scan,album.slice);
+  if(album.fromRecord){
+    const row=$('#series').children[album.scan];
+    row.children[album.slice].scrollIntoView({block:'nearest',inline:'nearest'});
+  }
 }
 $('#back').onclick=()=>changeSlice(-1);
 $('#forward').onclick=()=>changeSlice(1);
@@ -321,6 +346,15 @@ modal.onkeydown=e=>{
     e.preventDefault();changeSlice(e.key==='ArrowRight'?1:-1);
   }
 };
+let lastWheel=0;
+modal.addEventListener('wheel',e=>{
+  if(!album?.fromRecord||e.ctrlKey)return;
+  e.preventDefault();
+  const delta=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;
+  if(!delta||tick()-lastWheel<95)return;
+  lastWheel=tick();
+  changeSlice(Math.sign(delta));
+},{passive:false});
 let startX;
 $('dialog canvas').onpointerdown=e=>{startX=e.clientX;e.target.setPointerCapture(e.pointerId)};
 $('dialog canvas').onpointerup=e=>{
