@@ -85,49 +85,74 @@ function drawSlice(canvas, image, item, scan, plane, height) {
   canvas.setAttribute('aria-valuenow', plane + 1);
 }
 
-function drawVolume(canvas, image, view, plane, angle, height) {
+function drawVolume(canvas, image, view, plane, angle, height, line) {
   const ctx = canvas.getContext('2d');
   const side = height / view.height;
   const left = (canvas.width - side) / 2, top = (canvas.height - side) / 2;
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   ctx.drawImage(image, angle % 4 * 192, 864 + Math.floor(angle / 4) * 192,
     192, 192, left, top, side, side);
-  const y = canvas.height / 2 + (.5 - view.depth[plane]) * height;
-  ctx.fillStyle = 'rgba(159, 229, 234, .84)';
-  ctx.fillRect(canvas.width * .06, y, canvas.width * .88, 2);
+  line.style.top = (50 + (.5 - view.depth[plane]) * height / canvas.height * 100) + '%';
   canvas.setAttribute('aria-valuenow', angle * 30);
-  canvas.setAttribute('aria-valuetext', angle * 30 + ' degrees');
+  canvas.setAttribute('aria-valuetext', angle * 30 + ' degrees, slice ' + (plane + 1) + ' of 12');
 }
 
-function browse(canvas, initial, wrap, paint) {
-  let position = initial, start;
+function browse(canvas, initial, paint, volume) {
+  let position = initial, drag;
   function show(value) {
-    const next = wrap ? (value % 12 + 12) % 12 : Math.min(11, Math.max(0, value));
+    const next = volume ? (value % 12 + 12) % 12 : Math.min(11, Math.max(0, value));
     if (position === next) return;
     position = next;
     paint(position);
   }
-  canvas.onpointerdown = event => {
-    if (!event.isPrimary || event.button !== 0) return;
-    start = event.clientX;
+  function begin(event) {
+    if (!event.isPrimary || event.button !== 0 || drag) return;
+    const nearLine = event.target === volume?.line;
+    drag = {id: event.pointerId, x: event.clientX, y: event.clientY, axis: nearLine ? null : 'x'};
+    if (nearLine) drag.depth = volume.view.depth[volume.plane()];
     canvas.setPointerCapture(event.pointerId);
-  };
+  }
+  canvas.onpointerdown = begin;
+  if (volume) volume.line.onpointerdown = begin;
   canvas.onpointermove = event => {
-    if (!canvas.hasPointerCapture(event.pointerId)) return;
+    if (!drag || event.pointerId !== drag.id) return;
+    const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
+    if (!drag.axis) {
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < 3) return;
+      drag.axis = Math.abs(dy) > Math.abs(dx) ? 'y' : 'x';
+      if (drag.axis === 'y') canvas.parentElement.classList.add('sliding');
+    }
+    if (drag.axis === 'y') {
+      // The twelve sampled slices are not equally spaced in the scan.
+      const span = canvas.getBoundingClientRect().height * volume.height / canvas.height;
+      const depth = drag.depth - dy / span;
+      const levels = volume.view.depth;
+      volume.select(levels.reduce((best, z, i) =>
+        Math.abs(z - depth) < Math.abs(levels[best] - depth) ? i : best, 0));
+      return;
+    }
     const step = Math.max(9, canvas.clientWidth / 16);
-    const offset = Math.trunc((event.clientX - start) / step);
+    const offset = Math.trunc(dx / step);
     if (offset) {
-      start += offset * step;
+      drag.x += offset * step;
       show(position + offset);
     }
+  };
+  canvas.onpointerup = canvas.onpointercancel = canvas.onlostpointercapture = event => {
+    if (drag?.id !== event.pointerId) return;
+    drag = null;
+    if (volume) canvas.parentElement.classList.remove('sliding');
   };
   canvas.onkeydown = event => {
     const keys = {ArrowRight: position+1, ArrowUp: position+1, ArrowLeft: position-1,
       ArrowDown: position-1, Home: 0, End: 11};
     if (!Object.hasOwn(keys, event.key)) return;
     event.preventDefault();
-    show(keys[event.key]);
+    if (volume && (event.key === 'ArrowUp' || event.key === 'ArrowDown')) {
+      volume.select(volume.plane() + (event.key === 'ArrowUp' ? 1 : -1));
+    } else show(keys[event.key]);
   };
+  return show;
 }
 
 function mount(item, index) {
@@ -150,7 +175,7 @@ function mount(item, index) {
   const total = ratios[0] + ratios[1];
   const height = Math.min(560, 1320 / total);
   const planes = item.views.map(view => view.start);
-  let angle = 0;
+  let angle = 0, line, selectSlice;
   const image = new Image();
   const canvases = labels.map((label, i) => {
     const canvas = document.createElement('canvas');
@@ -163,18 +188,27 @@ function mount(item, index) {
     canvas.setAttribute('aria-valuemin', volume ? 0 : 1);
     canvas.setAttribute('aria-valuemax', volume ? 330 : 12);
     canvas.setAttribute('aria-valuenow', volume ? 0 : planes[i] + 1);
-    browse(canvas, volume ? angle : planes[i], volume, value => {
-      if (volume) angle = value;
-      else planes[i] = value;
-      paint();
-    });
-    figure.append(canvas);
+    if (volume) {
+      const projection = document.createElement('div');
+      projection.className = 'projection';
+      projection.style.flexBasis = canvas.width + 'px';
+      line = document.createElement('span');
+      line.className = 'plane';
+      line.setAttribute('aria-hidden', 'true');
+      projection.append(canvas, line);
+      figure.append(projection);
+      browse(canvas, angle, value => { angle = value; paint(); },
+        {line, height, view: first, plane: () => planes[0], select: selectSlice});
+    } else {
+      figure.append(canvas);
+      selectSlice = browse(canvas, planes[i], value => { planes[i] = value; paint(); });
+    }
     return canvas;
   });
   function paint() {
     if (!image.naturalWidth) return;
     planes.forEach((plane, i) => drawSlice(canvases[i], image, item, i, plane, height));
-    if (single) drawVolume(canvases[1], image, first, planes[0], angle, height);
+    if (single) drawVolume(canvases[1], image, first, planes[0], angle, height, line);
   }
   document.getElementById('examples').append(article);
   image.onload = paint;

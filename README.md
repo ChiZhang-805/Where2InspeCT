@@ -2,7 +2,7 @@
 
 [Explore the nine tasks](https://chizhang-805.github.io/Where2InspeCT/#tasks) · [Leaderboard](https://chizhang-805.github.io/Where2InspeCT/leaderboard.html) · [Download page](https://chizhang-805.github.io/Where2InspeCT/download.html)
 
-Where2InspeCT evaluates how medical agents choose where to look when searching for and tracking lesions in 3D CT scans. Each example pairs a question with selected views from the training split. Drag horizontally on an image or focus it and use the arrow keys to browse slices or rotate a projection. A blue circle marks a finding supplied in the question.
+Where2InspeCT evaluates how medical agents choose where to look when searching for and tracking lesions in 3D CT scans. Each example pairs a question with selected views from the training split. Drag a slice horizontally to browse the scan. On a 3D projection, drag horizontally to rotate or drag the horizontal line up and down to select a slice. With the projection focused, use the left and right arrow keys to rotate and the up and down arrow keys to change slices. A blue circle marks a finding supplied in the question.
 
 ## Local preview
 
