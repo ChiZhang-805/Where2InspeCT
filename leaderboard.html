@@ -34,9 +34,14 @@ table{width:100%;border-collapse:collapse;text-align:left;line-height:1.45;font-
 thead{border-block:1px solid var(--slate);color:var(--slate);font-size:15px}
 th,td{padding:13px 10px}
 th{font-weight:650}
-tr>:first-child{width:7%;padding-left:0;text-align:center}
+tr>:first-child{width:10%;padding-left:0;text-align:center}
 tr>:last-child{padding-right:0}
 thead th:last-child{text-align:center;width:122px}
+@media(min-width:1021px){
+ tr>:nth-child(2){width:29%;padding-left:4%}
+ tr>:nth-child(3){width:24%}
+ thead #score,td.score{width:22%}
+}
 tbody tr{border-bottom:1px solid var(--rule)}
 tbody tr:hover{background:#f8fbfc}
 tbody th{font-size:17px;letter-spacing:-.015em;white-space:nowrap}
@@ -53,7 +58,6 @@ td:last-child{padding-block:7px}
 .links .file{color:#a12827}
 @media(max-width:1020px){
  th,td{padding-inline:8px}table{font-size:15px}tbody th{font-size:16px}
- tr>:nth-child(3){display:none}
 }
 @media(max-width:1050px){
  .tasks{display:grid;grid-template-columns:repeat(5,1fr);gap:2px 12px;margin:18px 0 20px}
@@ -63,7 +67,7 @@ td:last-child{padding-block:7px}
  .top{padding-inline:5vw}.brand{font-size:min(5.6vw,22px);gap:.36em}
  nav{font-size:15px;gap:16px}nav .i{display:none}
  main{width:94%}
- tr>:nth-child(4){display:none}
+ tr>:nth-child(3){display:none}
  h1{margin-inline:2vw}
  .tasks{font-size:14px;gap:2px 4px}
  th,td{padding-inline:3px}th[scope=col]{font-size:13px}
@@ -126,12 +130,12 @@ td:last-child{padding-block:7px}
  </div>
  <table aria-label="Where2InspeCT leaderboard">
   <thead>
-   <tr><th scope="col">Rank</th><th scope="col">Method</th><th scope="col">Approach</th><th scope="col">Publication</th><th id="score" scope="col" aria-live="polite">Avg. rank</th><th scope="col">Links</th></tr>
+   <tr><th scope="col">Rank</th><th scope="col">Method</th><th scope="col">Publication</th><th id="score" scope="col" aria-live="polite">Avg. rank</th><th scope="col">Links</th></tr>
   </thead>
   <tbody>
    <tr data-id="rad">
     <td class="rank"></td><th scope="row">M3D-RAD</th>
-    <td>3D visual question answering</td><td>NeurIPS 2025</td>
+    <td>NeurIPS 2025</td>
     <td class="score"></td>
     <td><div class="links">
      <a href="https://github.com/Tang-xiaoxiao/3D-RAD" target="_blank" rel="noopener noreferrer" aria-label="M3D-RAD on GitHub" title="GitHub"><svg class="i github" aria-hidden="true"><use href="icons.svg#i-github"/></svg></a>
@@ -141,7 +145,7 @@ td:last-child{padding-block:7px}
    </tr>
    <tr data-id="cti">
     <td class="rank"></td><th scope="row">CTInstruct</th>
-    <td>Hybrid ResNet–ViT encoder</td><td>AAAI 2026</td>
+    <td>AAAI 2026</td>
     <td class="score"></td>
     <td><div class="links">
      <a href="https://github.com/ljy19970415/CTInstruct" target="_blank" rel="noopener noreferrer" aria-label="CTInstruct on GitHub" title="GitHub"><svg class="i github" aria-hidden="true"><use href="icons.svg#i-github"/></svg></a>
@@ -151,7 +155,7 @@ td:last-child{padding-block:7px}
    </tr>
    <tr data-id="omni">
     <td class="rank"></td><th scope="row">OmniCT-3B</th>
-    <td>Slice and volume fusion</td><td>ICLR 2026</td>
+    <td>ICLR 2026</td>
     <td class="score"></td>
     <td><div class="links">
      <a href="https://github.com/alibaba-damo-academy/OmniCT" target="_blank" rel="noopener noreferrer" aria-label="OmniCT-3B on GitHub" title="GitHub"><svg class="i github" aria-hidden="true"><use href="icons.svg#i-github"/></svg></a>
@@ -161,7 +165,7 @@ td:last-child{padding-block:7px}
    </tr>
    <tr data-id="photon">
     <td class="rank"></td><th scope="row">Photon-S1</th>
-    <td>Variable-length visual tokens</td><td>ICLR 2026</td>
+    <td>ICLR 2026</td>
     <td class="score"></td>
     <td><div class="links">
      <a href="https://github.com/alibaba-damo-academy/Photon" target="_blank" rel="noopener noreferrer" aria-label="Photon-S1 on GitHub" title="GitHub"><svg class="i github" aria-hidden="true"><use href="icons.svg#i-github"/></svg></a>
@@ -171,7 +175,7 @@ td:last-child{padding-block:7px}
    </tr>
    <tr data-id="mvr">
     <td class="rank"></td><th scope="row">MedVLM-R1</th>
-    <td>Language-guided visual reasoning</td><td>MICCAI 2025</td>
+    <td>MICCAI 2025</td>
     <td class="score"></td>
     <td><div class="links">
      <a href="https://github.com/JZPeterPan/MedVLM-R1" target="_blank" rel="noopener noreferrer" aria-label="MedVLM-R1 on GitHub" title="GitHub"><svg class="i github" aria-hidden="true"><use href="icons.svg#i-github"/></svg></a>
@@ -181,7 +185,7 @@ td:last-child{padding-block:7px}
    </tr>
    <tr data-id="medr1">
     <td class="rank"></td><th scope="row">Med-R1 (CT)</th>
-    <td>Reward-guided reasoning</td><td>IEEE TMI 2026</td>
+    <td>IEEE TMI 2026</td>
     <td class="score"></td>
     <td><div class="links">
      <a href="https://github.com/Yuxiang-Lai117/Med-R1" target="_blank" rel="noopener noreferrer" aria-label="Med-R1 (CT) on GitHub" title="GitHub"><svg class="i github" aria-hidden="true"><use href="icons.svg#i-github"/></svg></a>
@@ -191,7 +195,7 @@ td:last-child{padding-block:7px}
    </tr>
    <tr data-id="syn">
     <td class="rank"></td><th scope="row">MedVLSynther</th>
-    <td>Training on generated questions</td><td>ICLR 2026</td>
+    <td>ICLR 2026</td>
     <td class="score"></td>
     <td><div class="links">
      <a href="https://github.com/UCSC-VLAA/MedVLSynther" target="_blank" rel="noopener noreferrer" aria-label="MedVLSynther on GitHub" title="GitHub"><svg class="i github" aria-hidden="true"><use href="icons.svg#i-github"/></svg></a>
@@ -201,7 +205,7 @@ td:last-child{padding-block:7px}
    </tr>
    <tr data-id="mgr">
     <td class="rank"></td><th scope="row">MedGRPO</th>
-    <td>Multi-task video reasoning</td><td>CVPR 2026</td>
+    <td>CVPR 2026</td>
     <td class="score"></td>
     <td><div class="links">
      <a href="https://github.com/UII-AI/MedGRPO-Code" target="_blank" rel="noopener noreferrer" aria-label="MedGRPO on GitHub" title="GitHub"><svg class="i github" aria-hidden="true"><use href="icons.svg#i-github"/></svg></a>
@@ -211,7 +215,7 @@ td:last-child{padding-block:7px}
    </tr>
    <tr data-id="rax">
     <td class="rank"></td><th scope="row">MedRAX (CT)</th>
-    <td>Graph-based tool selection</td><td>ICML 2025</td>
+    <td>ICML 2025</td>
     <td class="score"></td>
     <td><div class="links">
      <a href="https://github.com/bowang-lab/MedRAX" target="_blank" rel="noopener noreferrer" aria-label="MedRAX (CT) on GitHub" title="GitHub"><svg class="i github" aria-hidden="true"><use href="icons.svg#i-github"/></svg></a>
@@ -220,7 +224,7 @@ td:last-child{padding-block:7px}
    </tr>
    <tr data-id="gaze">
     <td class="rank"></td><th scope="row">GAZE (CT)</th>
-    <td>Iterative image inspection</td><td>AIiH 2026</td>
+    <td>AIiH 2026</td>
     <td class="score"></td>
     <td><div class="links">
      <a href="https://github.com/liamchalcroft/gaze" target="_blank" rel="noopener noreferrer" aria-label="GAZE (CT) on GitHub" title="GitHub"><svg class="i github" aria-hidden="true"><use href="icons.svg#i-github"/></svg></a>
