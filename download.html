@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffffff">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Download · Where2InspeCT</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%230b2034'/%3E%3Ccircle cx='20' cy='20' r='12' fill='none' stroke='%2389d6df' stroke-width='3'/%3E%3Cpath stroke='white' stroke-width='3' d='M17 20h6M20 17v6'/%3E%3C/svg%3E">
 <style>
@@ -62,14 +62,15 @@ h1 svg{width:1.02em;height:1.02em}
   <div class="release">
    <h1><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-mark"/></svg>Where2InspeCT</h1>
    <ul>
-    <li><span><strong>2,783 training</strong>, <strong>702 development</strong> and <strong>10,577 test questions</strong>.</span></li>
-    <li><span>The test set covers <strong>4,824 CT scans</strong> from <strong>4,207 patients</strong>.</span></li>
-    <li><span>The <strong>nine tasks</strong> are Find, Survey, Verify, Map, Handoff, Rebuild, Compare, Phase and Link.</span></li>
-    <li><span>Agents start with a CT overview. Depending on the task, they can request <strong>up to four</strong> closer views or contours.</span></li>
+    <li><span><strong><span data-count="train">2,783</span> training</strong>, <strong><span data-count="dev">702</span> development</strong> and <strong><span data-count="test">10,577</span> test questions</strong>.</span></li>
+    <li><span>The test set covers <strong><span data-count="scans">4,824</span> CT scans</strong> from <strong><span data-count="patients">4,207</span> patients</strong>.</span></li>
+    <li><span><strong>Tasks</strong> include <span data-task-names></span>.</span></li>
+    <li><span>Agents choose what to inspect next in a <strong>3D CT scan</strong> as new evidence becomes available.</span></li>
     <li><span>For <strong>non-commercial academic research</strong> only.</span></li>
    </ul>
   </div>
   <button class="download" type="button" disabled><svg class="i" aria-hidden="true"><use href="#i-download"/></svg>Download</button>
 </main>
+<script src="benchmark.js"></script>
 </body>
 </html>

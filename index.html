@@ -11,7 +11,7 @@
 <style>
 :root{--ink:#10182c;--slate:#344258;--muted:#586779;--sea:#086779;--rule:#d9e1e8;--header:clamp(66px,4.16vw,94px);--page: min(1120px,86vw)}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header) + 16px)}
+html{scroll-behavior:smooth;scroll-padding-top:var(--header)}
 body{margin:0;color:var(--ink);background:white;font:17px/1.65 "Segoe UI",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
 h1,h2,h3,p,figure,ul,ol{margin:0}
 a{color:inherit;text-decoration:none}
@@ -25,7 +25,7 @@ svg{display:block;flex:none}
 .inline{display:inline-flex;align-items:center;gap:.46em;white-space:nowrap}
 .skip{position:fixed;top:-120px;left:16px;background:white;z-index:20;padding:.65em}
 .skip:focus{top:12px}
-.top{position:sticky;top:0;z-index:10;height:var(--header);display:flex;align-items:center;justify-content:space-between;padding:0 2.15vw 0 1.72vw;background:rgba(255,255,255,.986);border-bottom:1px solid #d7dde5}
+.top{position:sticky;top:0;z-index:10;height:var(--header);display:flex;align-items:center;justify-content:space-between;padding:0 2.15vw 0 1.72vw;background:#fff;border-bottom:1px solid #d7dde5}
 .brand{font-size:clamp(22px,1.48vw,34px);font-weight:750;letter-spacing:-.026em;color:var(--slate);gap:.58em}
 .brand svg{width:1.26em;height:1.26em}
 nav,.tools{display:flex;align-items:center}
@@ -72,7 +72,7 @@ h3{font-size:1.29em;line-height:1.32;font-weight:660;letter-spacing:-.02em}
 .figures li{display:grid;align-content:start;gap:.33em;font-size:.94em;color:var(--muted)}
 .figures b{font-size:clamp(32px,3vw,46px);color:var(--ink);line-height:1.1;font-weight:640;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
 #tasks h2{margin-bottom:clamp(30px,4vw,56px)}
-.example{scroll-margin-top:105px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;gap:6%}
+.example{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;gap:6%}
 .example+.example{border-top:1px solid var(--rule);padding-top:clamp(38px,4vw,60px);margin-top:clamp(38px,4vw,60px)}
 .example h3{display:flex;align-items:center;gap:.62em;font-weight:660;font-size:clamp(22px,1.8vw,29px)}
 .example h3 span{font-weight:600;color:var(--sea);font-size:.76em;letter-spacing:.03em}
@@ -89,6 +89,7 @@ h3{font-size:1.29em;line-height:1.32;font-weight:660;letter-spacing:-.02em}
 .projection.sliding canvas{cursor:ns-resize}
 @media(pointer:coarse){.plane{height:38px}}
 #faq a{color:var(--sea);text-decoration:underline;text-underline-offset:3px}
+@media(min-width:681px) and (max-width:1040px){.tagline{font-size:20px;max-width:760px;text-wrap:balance}}
 @media(max-width:820px){
   .example{grid-template-columns:1fr;gap:24px;max-width:570px;margin-inline:auto}
   #tasks h2{max-width:570px;margin-inline:auto}
@@ -211,9 +212,9 @@ details[open] summary{color:var(--sea)}
    <h1 id="project"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-mark"/></svg><span>Where2InspeCT</span></h1>
    <p class="tagline">Benchmarking How Medical Agents Seek Evidence Through Multi-Turn Vision–Language Interaction in 3D CT</p>
    <div class="hero-facts">
-    <span class="inline"><svg class="i"><use href="#i-scan"/></svg><span>4,824 Test Scans</span></span>
-    <span class="inline"><svg class="i"><use href="#i-layers"/></svg><span>9 Interactive Tasks</span></span>
-    <span class="inline"><svg class="i"><use href="#i-file"/></svg><span>10,577 Test Questions</span></span>
+    <span class="inline"><svg class="i"><use href="#i-scan"/></svg><span><span data-count="scans">4,824</span> Test Scans</span></span>
+    <span class="inline"><svg class="i"><use href="#i-layers"/></svg><span><span data-count="tasks">9</span> Interactive Tasks</span></span>
+    <span class="inline"><svg class="i"><use href="#i-file"/></svg><span><span data-count="test">10,577</span> Test Questions</span></span>
    </div>
    <div class="actions">
     <a class="inline" href="chat.html?task=9"><svg class="i"><use href="#i-tasks"/></svg><span>Explore Tasks</span></a>
@@ -228,15 +229,15 @@ details[open] summary{color:var(--sea)}
    <div class="split">
     <h2>About Where2InspeCT</h2>
     <div class="copy">
-     <p>A report mentions a liver lesion. The CT also contains a kidney lesion. Where does the agent look after it confirms the first finding?</p>
-     <p>Where2InspeCT tests how an agent decides what evidence it still needs. Starting from a CT overview and a clinical request, the agent can inspect a region, compare acquisitions or request a contour. Each reply can change its next move. We record the search path alongside the final answer.</p>
+     <p>A referral mentions a liver lesion. The same scan also shows a kidney lesion. Finding both requires the agent to keep looking after it confirms the first finding.</p>
+     <p>Where2InspeCT tests how medical agents decide what evidence to seek next. An agent starts with a clinical question and a 3D CT overview. Each new view or measurement can change where it looks, what it reports and when it stops.</p>
     </div>
    </div>
    <ul class="figures">
-    <li><b>2,783</b><span>Training questions</span></li>
-    <li><b>10,577</b><span>Test questions</span></li>
-    <li><b>4,207</b><span>Test patients</span></li>
-    <li><b>4,824</b><span>Test scans</span></li>
+    <li><b><span data-count="train">2,783</span></b><span>Training questions</span></li>
+    <li><b><span data-count="test">10,577</span></b><span>Test questions</span></li>
+    <li><b><span data-count="patients">4,207</span></b><span>Test patients</span></li>
+    <li><b><span data-count="scans">4,824</span></b><span>Test scans</span></li>
    </ul>
   </section>
   <section class="block" id="tasks">
@@ -247,16 +248,16 @@ details[open] summary{color:var(--sea)}
    <h2>Evaluation</h2>
    <div class="eval">
     <div>
-     <h3>What can a model see?</h3>
-     <p class="copy">The agent starts with a CT overview. Depending on the task, it can request two to four closer views or select slices for contouring. On matched cases we vary when the agent receives a finding, a measurement or a structured index of an earlier report.</p>
+     <h3>How does a review work?</h3>
+     <p class="copy">Each task allows two to four requests. The agent can inspect a region, open a slice or request a contour. We vary when it receives information such as a measurement or an index of prior reports.</p>
     </div>
     <div>
      <h3>How are the splits defined?</h3>
-     <p class="copy">Training, development and test sets contain different patients. Within each set, several tasks can share the same scan. This lets us compare decisions about the same patient across tasks.</p>
+     <p class="copy">Each patient belongs to one split. Related tasks share scans so that we can compare different decisions about the same case.</p>
     </div>
     <div>
      <h3>How are answers scored?</h3>
-     <p class="copy">We compare answers with the original annotations. Find and Survey count missed findings and false alarms beyond the clue. Rebuild measures contour overlap on unseen slices. Link checks each follow-up location against its original lesion.</p>
+     <p class="copy">We score each answer against the scan annotations. For example, Verify rewards correct decisions about proposed nodules. Rebuild measures how well the chosen slices predict tumour contours on unseen slices.</p>
     </div>
    </div>
   </section>
@@ -266,20 +267,21 @@ details[open] summary{color:var(--sea)}
   <div>
    <details>
     <summary>Why are there more questions than scans?</summary>
-    <p>One scan can support several tasks, such as finding nodules and verifying candidate marks. A paired task can also use two scans. Patient and scan totals count unique entries in the test split.</p>
+    <p>The same chest CT can support a search for nodules and a separate review of candidate marks.</p>
    </details>
    <details>
-    <summary>Must models request close-ups?</summary>
-    <p>Models can answer from the overview or inspect regions within the viewing budget. Recording the selected views makes it possible to compare decisions before and after a search.</p>
+    <summary>Must an agent use every request?</summary>
+    <p>An agent can stop early. We record which views it requested before submitting its answer.</p>
    </details>
    <details>
      <summary>Where do the examples come from?</summary>
-     <p>The replays use selected training scans and scripted conversations. Survey shows three organs in these examples and thirteen in the test set. Map, Handoff and Rebuild illustrate the tasks with AbdomenAtlas annotations. Coordinates are fractions of the full scan. Marks appear on the nearest preview slice. <a href="https://github.com/ChiZhang-805/Where2InspeCT#image-credits">Image credits</a></p>
+     <p>The examples use selected CT images from the training set. <a href="https://github.com/ChiZhang-805/Where2InspeCT#image-credits">Image credits</a></p>
    </details>
   </div>
  </section>
 </main>
-<script src="viewer.js?cases"></script>
+<script src="benchmark.js"></script>
+<script src="viewer.js?tasks"></script>
 <script>
 const $=id=>document.getElementById(id);
 const menu=$('menu'),nav=$('nav');

@@ -26,6 +26,8 @@ The conversations are scripted teaching examples. They use display aliases and s
 
 ## Local preview
 
+`benchmark.js` holds the split counts, task names, example prompts, metrics and replay assignments. `viewer.js` renders the examples. `chat.js` contains the scripted exchanges. Keep the static counts in `index.html` and `download.html` in sync for readers without JavaScript.
+
 Run `python -m http.server 8000 --bind 127.0.0.1` in this directory and open [localhost](http://127.0.0.1:8000/). The site uses static HTML, CSS and JavaScript.
 
 ## Image credits
