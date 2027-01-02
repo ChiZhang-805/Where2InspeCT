@@ -2,7 +2,7 @@
 // shared with a different task. The messages illustrate a review, not a model run.
 const walkthroughs = {
   Discover: {
-    nodule:['Lung nodule','Autonomous search & stopping',
+    nodule:['Lung nodule','Autonomous search and stopping',
       'Could you check my chest CT for any pulmonary nodules?',
       'I’ll inspect the suspected spot across adjacent slices, then sweep the opposite lung before deciding when to stop.',
       'Yes, the whole series is available.',
@@ -10,7 +10,7 @@ const walkthroughs = {
       'I confirmed one distinct nodule and found no additional foci elsewhere. I’ll mark it once and stop here.'],
     chest:['Two nearby levels','Searching past the first finding',
       'There’s a spot on one slice. Should you stop once you confirm it?',
-      'No—I’ll track how its centre moves across slices and check nearby levels for any separate focus.',
+      'No. I’ll track how its centre moves across slices and check nearby levels for any separate focus.',
       ['review',0,.455],
       'There’s a second distinct nodule at a different depth and lateral position.',
       ['review',0,.406],
@@ -22,13 +22,13 @@ const walkthroughs = {
       'Anything suspicious in the upper lobes?',
       ['review',0,.73],
       'No finding meets the criteria for a nodule. I’ll return an empty set rather than over-calling.'],
-    trio:['Multifocal chest CT','Overcoming satisfaction of search',
+    trio:['Multifocal chest CT','Continuing search past one finding',
       'Once you find the central nodule, do you keep searching?',
       'Yes. I’ll verify the central lesion first, then allocate remaining views toward both ends of the lungs.',
       ['review',0,.588],
       'Are the other densities part of the same lesion?',
       ['review',0,.44],
-      'No—two additional nodules sit at separate depths. I’ll include all three centres.']
+      'No, two additional nodules sit at separate depths. I’ll include all three centres.']
   },
   Prioritize: {
     organs:['Abdominal triage','Allocating four views beyond liver',
@@ -36,14 +36,14 @@ const walkthroughs = {
       'With four views left, which other organs need assessment?',
       'Both kidneys and the pancreas.',
       ['review',0,.62],
-      'Prioritizing the kidneys revealed an undocumented renal lesion; the pancreas appears clear. I’ll report one decision per organ.'],
+      'Prioritizing the kidneys revealed an undocumented renal lesion, while the pancreas appears clear. I’ll report one decision per organ.'],
     pancreas:['Pancreatic focus','Budgeted multi-organ check',
       'The pancreas was flagged on this abdominal CT.',
       'I’ll keep that finding noted and spend my remaining views checking both kidneys and the liver.',
       ['review',0,.4388],
       'Did any other organ show an abnormality?',
       'No additional lesions appeared in the kidneys or liver. Only the pancreas is positive.'],
-    kidney:['Renal review','Checking contralateral & distant organs',
+    kidney:['Renal review','Checking contralateral and distant organs',
       'Could you check the rest of the abdomen under the four-view budget?',
       'I see the renal lesion. I’ll inspect the opposite kidney, then allocate views to the liver and pancreas.',
       ['review',0,.4264],
@@ -54,12 +54,12 @@ const walkthroughs = {
       'I’ll prioritize the kidneys next and keep budget for the pancreas.',
       ['review',0,.465],
       'Were there additional undocumented findings?',
-      'Yes—both kidneys and the pancreas also have lesions. I’ll record all three as positive.']
+      'Yes, both kidneys and the pancreas also have lesions. I’ll record all three as positive.']
   },
   Adjudicate: {
-    six:['Six detector marks','Initial call & selective revision',
-      'The detector flagged six sites (A–F). Are all six real nodules?',
-      'After recording my initial calls, I’ll spend closer views on the uncertain pairs—especially C and F at similar depth.',
+    six:['Six detector marks','Initial call and selective revision',
+      'The detector flagged six sites from A through F. Are all six real nodules?',
+      'After recording my initial calls, I’ll spend closer views on the uncertain pairs, especially C and F at similar depth.',
       ['review',0,.707],
       'Should both C and F be kept?',
       'No. Closer inspection confirms C as a nodule and rules out F, while the other four marks remain rejected.'],
@@ -72,7 +72,7 @@ const walkthroughs = {
       'B and D also match real nodules. I’ll keep B, D and E without overturning any valid call.'],
     clear:['All-negative alerts','Rejecting false detector flags',
       'If six sites were proposed, must at least one be kept?',
-      'No—I can revise or reject all six if closer views show no true nodule.',
+      'No. I can revise or reject all six if closer views show no true nodule.',
       ['review',0,.51],
       'Could you double-check candidate F near the lung base?',
       ['review',0,.838],
@@ -87,7 +87,7 @@ const walkthroughs = {
   Delineate: {
     renal:['Both kidneys','Tight 3D extent across depth',
       'Is the marked slice enough to define the full 3D review box?',
-      'No—that mark is only one focus. I’ll inspect distant slices and the contralateral kidney to find all boundaries.',
+      'No, that mark is only one focus. I’ll inspect distant slices and the contralateral kidney to find all boundaries.',
       ['review',0,.574],
       'Will smaller satellite foci be included without over-boxing?',
       'I’ll extend the box just far enough across both sides and depth to cover every tumour voxel tightly.',
@@ -99,15 +99,15 @@ const walkthroughs = {
       'A separate focus sits near the lower end, so I’ll also verify the far boundary.',
       ['result',0,.88],
       'The tightest enclosing box spans more than half the scan depth.'],
-    pancreas:['Pancreatic extent','Locating superior & inferior poles',
+    pancreas:['Pancreatic extent','Locating superior and inferior poles',
       'How far does the pancreatic mass extend along depth?',
       'I’ll inspect both sides of the marked slice to locate the first and last involved planes.',
       ['review',0,.3055],
       'Should the box cover the entire organ?',
-      'No—I’ll fit it strictly to the outermost tumour boundaries along x, y and z.',
+      'No. I’ll fit it strictly to the outermost tumour boundaries along x, y and z.',
       ['result',0,.4277]],
     kidney:['Renal mass bounds','Checking margins beyond the widest plane',
-      'The marked slice looks large—does it set all six box faces?',
+      'The marked slice looks large. Does it set all six box faces?',
       'Not necessarily. I’ll inspect slices above and below to confirm the true outer edges.',
       ['review',0,.3382],
       'How far along depth does it continue?',
@@ -131,7 +131,7 @@ const walkthroughs = {
       ['review',0,.4264],
       'No preoperative eGFR is logged in the chart. I’ll report the right-sided finding and explicitly mark the lab claim as unresolved rather than guessing.',
       ['result',0,.4264]],
-    hepatic:['Prior biopsy check','Verifying side & pathology source',
+    hepatic:['Prior biopsy check','Verifying side and pathology source',
       'A prior note says my liver lesion was already biopsied. Does this scan match?',
       'I’ll check the dominant hepatic mass on CT first. Do you remember when and where the biopsy was taken?',
       'It was a liver biopsy about six months ago, though I’m not sure which lobe.',
@@ -139,13 +139,13 @@ const walkthroughs = {
       ['review',0,.7064],
       'The pathology report aligns with the right-lobe hepatic mass seen on CT. I’ll cite both the imaging slices and chart record.',
       ['result',0,.7064]],
-    pancreas:['Smoking & history audit','Avoiding ungrounded assumptions',
+    pancreas:['Smoking and history audit','Avoiding ungrounded assumptions',
       'The intake note states I have never smoked and lists a pancreatic mass.',
       'I see the pancreatic lesion on CT. Could you confirm whether you have ever smoked in the past?',
       'I actually smoked for fifteen years before quitting in my forties.',
       'I’ll verify the lesion margins on CT and check the chart for any prior labs before finalizing the handoff.',
       ['review',0,.4277],
-      'The patient history refutes the “never smoked” statement; I’ll record the confirmed CT site and separate documented facts from missing chart fields.',
+      'The patient history refutes the never smoked statement. I’ll record the confirmed CT site and separate documented facts from missing chart fields.',
       ['result',0,.4277]]
   },
   Reconstruct: {
@@ -163,9 +163,9 @@ const walkthroughs = {
       ['trace',0],
       'The area is small here, so I’ll move toward the larger mass next.',
       ['trace',1],['trace',2],
-      'Area remains substantial—I’ll place the final trace near the far pole.',
+      'Area remains substantial, so I’ll place the final trace near the far pole.',
       ['trace',3]],
-    kidney:['Renal outline','Tracking boundary expansion & taper',
+    kidney:['Renal outline','Tracking boundary expansion and taper',
       'How do you adapt slice choices as the tumour widens?',
       'I’ll trace near one margin and compare its area with a deeper plane.',
       ['trace',0],['trace',1],
@@ -183,7 +183,7 @@ const walkthroughs = {
   Quantify: {
     gland:['Pancreatic lesions','Cross-slice diameter search',
       'Which of the two marked pancreatic lesions has the longest axial diameter?',
-      'I’ll inspect slices around both A and B—the widest diameter often sits off the initial mark.',
+      'I’ll inspect slices around both A and B because the widest diameter often sits off the initial mark.',
       ['review',0,.484],
       'A peaks at 24.4 mm. Let me scroll through B to locate its true maximum plane.',
       ['result',0,.5088],
@@ -194,13 +194,13 @@ const walkthroughs = {
       ['review',0,.5736],
       'What about lesion E on the opposite side?',
       ['result',0,.6472],
-      'E spans 112.0 mm across its widest axial slice—clearly the largest.'],
+      'E spans 112.0 mm across its widest axial slice, clearly the largest.'],
     hepatic:['Six liver sites','Comparing across distant slices',
       'Which of the six liver sites has the longest axial diameter?',
       'A measures 42.4 mm, while F lies on a distant slice that needs closer inspection.',
       ['review',0,.655],
       'Does the earlier measurement at D beat them?',
-      'No—D spans 21.6 mm, whereas F reaches 87.4 mm and wins across all six sites.',
+      'No. D spans 21.6 mm, whereas F reaches 87.4 mm and wins across all six sites.',
       ['result',0,.7258]],
     caliper:['Close measurements','Resolving a 1.1 mm margin',
       'These renal lesions look almost tied in size.',
@@ -216,7 +216,7 @@ const walkthroughs = {
       'I’ll use the second phase on the right for context, then inspect the first phase directly.',
       ['scan',0],
       'Can you just copy the same normalized coordinates over?',
-      'No—breathing and enhancement shifts can move the lesion. I’ll verify and mark it directly on Phase 1.',
+      'No. Breathing and enhancement shifts can move the lesion, so I’ll verify and mark it directly on Phase 1.',
       ['result',0,.4793]],
     second:['Second acquisition','Checking visibility on target phase',
       'This is the initial liver acquisition.',
@@ -227,7 +227,7 @@ const walkthroughs = {
       'The lesion is clearly corroborated on Phase 2 about a third of the way through the scan.'],
     first:['Paired liver CT','Accounting for slice-count shift',
       'Here is the second phase. Do you need the first series as well?',
-      'Yes—Phase 1 is the target acquisition to verify.',
+      'Yes. Phase 1 is the target acquisition to verify.',
       ['scan',0],
       'Do the slice numbers match one-to-one?',
       'Phase 1 has 84 slices versus 82 in Phase 2, so I’ll inspect Phase 1 directly before placing the verified point.',
@@ -242,7 +242,7 @@ const walkthroughs = {
   },
   Associate: {
     baseline:['Follow-up CT','Tracking four lesion identities',
-      'The baseline CT has four labelled lesions (A–D).',
+      'The baseline CT has four labelled lesions from A through D.',
       'Let me inspect the follow-up scan to match each identity without swapping.',
       ['scan',1],
       'I’ve anchored A first and will inspect the level of B next.',
@@ -266,7 +266,7 @@ const walkthroughs = {
       'B is confirmed separately. I’ll return all four follow-up centres in label order.'],
     follow:['Repeat examination','Separating A from D over time',
       'Here is the baseline study with four marked lesions.',
-      'I’ll examine the follow-up scan closely—A and D start at nearly the same depth.',
+      'I’ll examine the follow-up scan closely because A and D start at nearly the same depth.',
       ['scan',1],
       'Are they still easy to confuse on follow-up?',
       'They remain on a similar slice, but their lateral positions relative to surrounding anatomy separate them cleanly.',
@@ -334,8 +334,8 @@ function replay(key,index){
   if(task==='Adjudicate')notes.push(['Candidate sites','A through F']);
   if(['Delineate','Reconstruct'].includes(task))notes.push(['Target organ',src.extent.organ]);
   if(task==='Investigate'){
-    notes.push(['Tools','ask (2) · retrieve (1) · inspect (5)']);
-    notes.push(['Focus','CT review, patient inquiry & records']);
+    notes.push(['Tools','ask 2, retrieve 1, inspect 5']);
+    notes.push(['Focus','CT review, patient inquiry and records']);
   }
   if(task==='Quantify')notes.push(['Marked lesions',String(src.compare.marks.length)]);
   if(task==='Associate')notes.push(['Baseline sites',String(src.link.marks.length)]);

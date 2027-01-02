@@ -12,12 +12,12 @@ const tasks = [
   {
     title:'Prioritize', metric:'Unmarked organ micro F1',
     cases:['organs','pancreas','kidney','survey'],
-    question:'A liver lesion is already documented on this abdominal CT. Allocate up to four closer views across the remaining abdominal organs—including both kidneys, the liver and the pancreas—and report one presence decision per organ.'
+    question:'A liver lesion is already documented on this abdominal CT. Allocate up to four closer views across the remaining abdominal organs, including both kidneys, the liver and the pancreas, and report one presence decision per organ.'
   },
   {
     title:'Adjudicate', metric:'Candidate MCC',
     cases:['six','trio','clear','chest'],
-    question:'An upstream detector has proposed six candidate sites (A through F) on this chest CT. Submit an initial judgment for each mark, spend up to four closer views checking the most uncertain sites, and return your final keep-or-reject decisions.'
+    question:'An upstream detector has proposed six candidate sites from A through F on this chest CT. Submit an initial judgment for each mark, spend up to four closer views checking the most uncertain sites, and return your final keep or reject decisions.'
   },
   {
     title:'Delineate', metric:'3D box IoU',
@@ -27,15 +27,15 @@ const tasks = [
   {
     title:'Investigate', metric:'Clinical verification score',
     cases:['renal','kidney','hepatic','pancreas'],
-    question:'Review this abdominal CT for a preoperative renal handoff. A referral claims the patient has no history of chronic kidney disease. Within your budget (two patient questions, one record lookup and five closer CT views), verify the lesion side, reconcile the claim with evidence and flag any missing information.'
+    question:'Review this abdominal CT for a preoperative renal handoff. A referral claims the patient has no history of chronic kidney disease. Using up to two patient questions, one record lookup and five closer CT views, verify the lesion side, reconcile the claim with evidence and flag any missing information.'
   },
   {
     title:'Reconstruct', metric:'Held-out contour Dice',
     cases:['pancreas','renal','kidney','hepatic'],
-    question:'From the low-resolution abdominal CT, choose up to four slices to trace a pancreatic tumour. Use each returned contour area and extent to adaptively select the next plane; reconstruction is scored on interleaved slices held out from tracing.'
+    question:'From the low-resolution abdominal CT, choose up to four slices to trace a pancreatic tumour. Use each returned contour area and extent to adaptively select the next plane. Reconstruction is scored on interleaved slices held out from tracing.'
   },
   {
-    title:'Quantify', metric:'Largest site & diameter accuracy',
+    title:'Quantify', metric:'Largest site and diameter accuracy',
     cases:['gland','renal','hepatic','caliper'],
     question:'Two pancreatic lesions are marked on this abdominal CT. Use up to four closer views across slices to identify which lesion reaches the longest axial diameter in physical millimetres, then report the winning label and both diameter endpoints on one slice.'
   },

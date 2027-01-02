@@ -72,8 +72,7 @@ h3{font-size:1.29em;line-height:1.32;font-weight:660;letter-spacing:-.02em}
 .figures{list-style:none;padding:0;display:flex;justify-content:space-between;gap:24px;margin:54px 0 0}
 .figures li{display:grid;align-content:start;gap:.33em;font-size:.94em;color:var(--muted)}
 .figures b{font-size:clamp(32px,3vw,46px);color:var(--ink);line-height:1.1;font-weight:640;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
-#tasks h2{margin-bottom:14px}
-.tasks-lead{color:var(--slate);max-width:74ch;margin-bottom:clamp(30px,4vw,52px)}
+#tasks h2{margin-bottom:clamp(30px,4vw,56px)}
 .example{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;gap:6%}
 .example+.example{border-top:1px solid var(--rule);padding-top:clamp(38px,4vw,60px);margin-top:clamp(38px,4vw,60px)}
 .example h3{display:flex;align-items:center;gap:.62em;font-weight:660;font-size:clamp(22px,1.8vw,29px)}
@@ -94,7 +93,7 @@ h3{font-size:1.29em;line-height:1.32;font-weight:660;letter-spacing:-.02em}
 @media(min-width:681px) and (max-width:1040px){.tagline{font-size:20px;max-width:760px;text-wrap:balance}}
 @media(max-width:820px){
   .example{grid-template-columns:1fr;gap:24px;max-width:570px;margin-inline:auto}
-  #tasks h2,.tasks-lead{max-width:570px;margin-inline:auto}
+  #tasks h2{max-width:570px;margin-inline:auto}
 }
 details{border-bottom:1px solid var(--rule)}
 summary{display:flex;align-items:center;gap:14px;min-height:64px;font-weight:600;line-height:1.4;padding:14px 0;list-style:none}
@@ -262,41 +261,40 @@ details[open] summary{color:var(--sea)}
    <div class="split">
     <h2>About Where2InspeCT</h2>
     <div class="copy">
-     <p>In real 3D CT review, clinical evidence is rarely complete at the start. A referral may document one lesion or an upstream detector may flag a few candidate spots, leaving other abnormalities unmentioned—a well-known diagnostic pitfall called <em>Satisfaction of Search</em>. Static single-pass benchmarks test passive image recognition, but cannot reveal whether an agent knows where to look next or when an initial finding is only part of the picture.</p>
-     <p><strong>Where2InspeCT</strong> benchmarks adaptive visual inspection across nine multi-turn clinical scenarios under explicit viewing, sampling and inquiry budgets. Starting from low-resolution overviews or partial referral notes, medical agents must decide where to request closer volumetric views, which slices to trace, which candidate marks to challenge, when to question patients or retrieve records, and when to stop.</p>
-     <p>Paired diagnostic controls—comparing no-search, random, fixed, adaptive and guided views alongside cue-timing and bidirectional revision tracking—separate active search policy from visual recognition and expose both error correction and harmful over-revision.</p>
+     <p>In real 3D CT review, clinical evidence is rarely complete at the start. A referral may document one lesion or a detector may flag a few candidate spots while leaving other abnormalities unmentioned. Static single-pass benchmarks evaluate passive image recognition, but cannot show whether an agent knows where to look next or when an initial finding is only part of the picture.</p>
+     <p>Where2InspeCT benchmarks adaptive visual inspection across nine multi-turn clinical scenarios under explicit viewing, sampling and inquiry budgets. Starting from low-resolution overviews or partial referral notes, medical agents decide where to request closer volumetric views, which slices to trace, which candidate marks to challenge, when to question patients or retrieve records, and when to stop.</p>
+     <p>Paired diagnostic controls compare no-search, random, fixed, adaptive and guided views alongside cue-timing and bidirectional revision tracking. This design separates active search strategy from visual recognition and measures both error correction and harmful over-revision.</p>
     </div>
    </div>
    <ul class="figures">
-    <li><b><span data-count="train">2,783</span></b><span>Training questions (+ <span data-count="dev">702</span> dev)</span></li>
-    <li><b><span data-count="test">10,577</span></b><span>Test questions (<span data-count="total">14,062</span> total)</span></li>
-    <li><b><span data-count="patients">4,207</span></b><span>Test patients (strictly disjoint)</span></li>
-    <li><b><span data-count="scans">4,824</span></b><span>Test 3D CT scans</span></li>
+    <li><b><span data-count="train">2,783</span></b><span>Training questions</span></li>
+    <li><b><span data-count="test">10,577</span></b><span>Test questions</span></li>
+    <li><b><span data-count="patients">4,207</span></b><span>Test patients</span></li>
+    <li><b><span data-count="scans">4,824</span></b><span>Test scans</span></li>
    </ul>
   </section>
   <section class="block" id="tasks">
-   <h2>Nine interactive tasks</h2>
-   <p class="tasks-lead">Each task isolates a distinct multi-turn clinical decision under incomplete evidence—from autonomous search and stopping to candidate adjudication, active clinical investigation and longitudinal lesion tracking. Drag across any preview to browse slices, rotate 3D projections, reveal the reference ribbon, or click the agent icon to open multi-turn walkthroughs.</p>
+   <h2>Nine tasks</h2>
   <div id="examples"></div>
   </section>
   <section class="block split" id="evaluation">
    <h2>Evaluation</h2>
    <div class="eval">
     <div>
-     <h3>Unified multi-turn interface &amp; budgets</h3>
-     <p class="copy">Every episode runs through a turn-by-turn session exposing only task-appropriate tools (<code>inspect</code>, <code>trace</code>, <code>initial</code>, <code>ask</code>, <code>retrieve</code> and <code>finish</code>) over normalized <code>[x, y, z]</code> coordinates mapped back to physical millimetres. Visual budgets span two to five views per scan, while <em>Investigate</em> adds up to two patient questions and one record lookup; agents may stop early whenever evidence is sufficient.</p>
+     <h3>Unified multi-turn interface and budgets</h3>
+     <p class="copy">Every episode runs through a turn-by-turn session exposing only task-appropriate actions including inspect, trace, initial, ask, retrieve and finish over normalized 3D coordinates mapped back to physical millimetres. Visual budgets span two to five views per scan, while Investigate adds up to two patient questions and one record lookup, and agents may stop early whenever evidence is sufficient.</p>
     </div>
     <div>
      <h3>Paired diagnostic controls</h3>
-     <p class="copy">Alongside autonomous evaluation, Where2InspeCT defines controlled arms—text-only, no-search, random-view, fixed-schedule and guided-region views—plus early vs. late cue timing and bidirectional revision logs that separate corrected mistakes from newly introduced errors.</p>
+     <p class="copy">Alongside autonomous evaluation, Where2InspeCT defines controlled arms covering text-only, no-search, random-view, fixed-schedule and guided-region views. Early versus late cue timing and bidirectional revision logs separate corrected mistakes from newly introduced errors.</p>
     </div>
     <div>
-     <h3>Patient-disjoint splits &amp; evaluation tracks</h3>
-     <p class="copy">All 14,062 question slots (2,783 training, 702 development and 10,577 test) are strictly patient-disjoint across splits, audited for cross-source scan overlap, and organized into three tracks: <strong>Zero-shot</strong>, <strong>Supervised Adaptation (SFT)</strong> and <strong>Policy Learning (RL)</strong>, plus cross-task transfer.</p>
+     <h3>Patient-disjoint splits and tracks</h3>
+     <p class="copy">All 14,062 question slots span 2,783 training, 702 development and 10,577 test items that are strictly patient-disjoint across splits and audited for cross-source scan overlap. Methods can be evaluated across zero-shot, supervised adaptation and policy learning tracks as well as cross-task transfer.</p>
     </div>
     <div>
-     <h3>Task-native scoring &amp; rank aggregation</h3>
-     <p class="copy">Deterministic scorers grade each task on its native primary metric—such as lesion-level F1 (<em>Discover</em>), organ micro F1 (<em>Prioritize</em>), candidate MCC (<em>Adjudicate</em>), 3D box IoU (<em>Delineate</em>), held-out contour Dice (<em>Reconstruct</em>), physical diameter accuracy (<em>Quantify</em>), cross-phase verification (<em>Corroborate</em>) and identity SR10 (<em>Associate</em>), alongside structured clinical verification for <em>Investigate</em>. Because metrics span incompatible scales, overall standings use equal-weight <strong>Average Rank</strong>.</p>
+     <h3>Task-native scoring and rank aggregation</h3>
+     <p class="copy">Deterministic scorers grade each task on its primary metric, including lesion-level F1 for Discover, organ micro F1 for Prioritize, candidate MCC for Adjudicate, 3D box IoU for Delineate, held-out contour Dice for Reconstruct, physical diameter accuracy for Quantify, cross-phase verification for Corroborate, identity SR10 for Associate and structured clinical verification for Investigate. Because metrics span incompatible scales, overall standings use equal-weight average rank.</p>
     </div>
    </div>
   </section>
@@ -306,33 +304,33 @@ details[open] summary{color:var(--sea)}
   <div>
    <details>
     <summary>How does Where2InspeCT differ from static 3D CT VQA and clinical chat benchmarks?</summary>
-    <p>Static 3D CT benchmarks supply fixed inputs and test passive recognition, while clinical dialogue and EHR benchmarks rarely require 3D volumetric exploration. Where2InspeCT brings both into a single multi-turn suite focused on active visual search, budget allocation, stopping under Satisfaction of Search, bidirectional belief revision and cross-source clinical verification.</p>
+    <p>Static 3D CT benchmarks supply fixed inputs and test passive recognition, while clinical dialogue benchmarks rarely require 3D volumetric exploration. Where2InspeCT unites both in a multi-turn suite focused on active visual search, budget allocation, stopping decisions, bidirectional belief revision and cross-source clinical verification.</p>
    </details>
    <details>
     <summary>Are all nine tasks multi-turn, and must an agent exhaust its budget?</summary>
-    <p>Yes. Every task executes step by step through the unified session interface—spanning 2 to 5 visual requests per episode, initial-then-final judgment in <em>Adjudicate</em>, and combined inquiry/record/imaging turns in <em>Investigate</em>. An agent can call <code>finish</code> early; requested views, redundant looks and stopping behavior are logged separately from final accuracy.</p>
+    <p>Yes. Every task runs step by step through the unified session interface, spanning two to five visual requests per episode, initial and final judgments in Adjudicate, and combined inquiry, record and imaging turns in Investigate. An agent may finish early, and requested views, redundant looks and stopping behavior are logged separately from final accuracy.</p>
    </details>
    <details>
-    <summary>How does Task 5 (Investigate) prevent ungrounded guessing or label leakage?</summary>
-    <p>The evaluated Doctor Agent interacts with an isolated Patient simulator, Record Service and Imaging Service. Each source discloses only what is asked and strictly separates missing chart records, patient uncertainty and explicit denials—never volunteering hidden diagnoses or fabricating unrecorded clinical history.</p>
+    <summary>How does Investigate prevent ungrounded guessing or label leakage?</summary>
+    <p>The evaluated doctor agent interacts with an isolated patient simulator, record service and imaging service. Each source discloses only what is asked and strictly separates missing chart records, patient uncertainty and explicit denials without volunteering hidden diagnoses or fabricating clinical history.</p>
    </details>
    <details>
     <summary>Why are there more questions than test CT scans?</summary>
-    <p>Related tasks intentionally share de-identified volumes within the same split—for instance, a chest CT can evaluate open-ended search in <em>Discover</em> and candidate review in <em>Adjudicate</em>—allowing paired comparison across decisions while keeping patients strictly disjoint across train, dev and test.</p>
+    <p>Related tasks share de-identified volumes within the same split. For example, a chest CT can evaluate open-ended search in Discover and candidate review in Adjudicate, allowing paired comparison across decisions while keeping patients strictly disjoint across training, development and test splits.</p>
    </details>
    <details>
-    <summary>Why does the aggregate leaderboard use Average Rank instead of a mean score?</summary>
-    <p>Our nine tasks report heterogeneous metrics—F1, MCC, 3D IoU, held-out Dice, millimetre-tolerance accuracy and SR10—that cannot be meaningfully averaged directly. Equal-weight Average Rank preserves each task's native metric while keeping Zero-shot, SFT and RL tracks distinct.</p>
+    <summary>Why does the aggregate leaderboard use average rank instead of a mean score?</summary>
+    <p>The nine tasks use heterogeneous metrics including F1, MCC, 3D IoU, held-out Dice, millimetre-tolerance accuracy and SR10 that cannot be meaningfully averaged directly. Equal-weight average rank preserves each task's native metric while keeping zero-shot, supervised and policy learning tracks separate.</p>
    </details>
    <details>
     <summary>Where do the website examples and CT images come from?</summary>
-    <p>The interactive previews use downsampled training-cohort CT slices from public datasets (LUNA16/LIDC-IDRI, AbdomenAtlas 3.0 Mini, RibFrac, multiphase liver CT, Longitudinal-CT and NLST) paired with illustrative teaching walkthroughs. Private ground-truth files, raw evaluation volumes and patient simulators are never published to the web repository. <a href="https://github.com/ChiZhang-805/Where2InspeCT#image-credits">Image credits</a></p>
+    <p>The interactive previews use downsampled training-cohort CT slices from public datasets paired with illustrative teaching walkthroughs. Private ground-truth files, raw evaluation volumes and patient simulators are never published to the web repository. <a href="https://github.com/ChiZhang-805/Where2InspeCT#image-credits">Image credits</a></p>
    </details>
   </div>
  </section>
 </main>
-<script src="benchmark.js"></script>
-<script src="viewer.js?tasks"></script>
+<script src="benchmark.js?v=2"></script>
+<script src="viewer.js?v=2"></script>
 <script>
 const $=id=>document.getElementById(id);
 const menu=$('menu'),nav=$('nav');

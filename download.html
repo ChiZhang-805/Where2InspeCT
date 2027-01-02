@@ -25,14 +25,12 @@ svg{display:block;flex:none}
 .brand{font-size:clamp(22px,1.48vw,34px);font-weight:750;letter-spacing:-.026em;color:var(--slate);gap:.58em}
 .brand svg{width:1.26em;height:1.26em}
 main{min-height:calc(100vh - var(--header));min-height:calc(100svh - var(--header));display:grid;place-content:center;justify-items:center;gap:clamp(18px,2.4vh,28px);padding:clamp(22px,3vh,38px) 5vw clamp(28px,3.6vh,46px)}
-.release{display:grid;gap:clamp(18px,2.4vh,28px);justify-items:center;width:min(860px,92vw)}
+.release{display:grid;gap:clamp(18px,2.4vh,28px);justify-items:center;width:min(820px,92vw)}
 h1{display:flex;align-items:center;gap:.22em;font-size:min(9.4vw,clamp(52px,4.3vw,70px));line-height:1.07;font-weight:790;letter-spacing:-.048em}
 h1 svg{width:1.02em;height:1.02em}
-.release ul{width:100%;min-height:clamp(430px,52vh,540px);display:grid;align-content:space-evenly;gap:clamp(11px,1.5vh,16px);padding:clamp(24px,2.8vw,34px) clamp(24px,3.2vw,40px);background:#f7fafc;border:1px solid var(--rule);border-radius:20px;box-shadow:0 10px 30px rgba(16,24,44,.045);color:var(--slate);font-size:clamp(15px,1vw,16.5px);line-height:1.45;list-style:none}
+.release ul{width:100%;min-height:clamp(460px,54vh,570px);display:grid;align-content:space-evenly;gap:clamp(13px,1.7vh,18px);padding:clamp(26px,3vw,38px) clamp(24px,3.2vw,42px);background:#f7fafc;border:1px solid var(--rule);border-radius:20px;box-shadow:0 10px 30px rgba(16,24,44,.045);color:var(--slate);font-size:clamp(15px,1.02vw,16.5px);line-height:1.5;list-style:none}
 .release li{display:grid;grid-template-columns:.54em 1fr;gap:.86em;text-wrap:pretty}
-.release li::before{content:"";width:.52em;height:.52em;margin-top:.46em;border-radius:50%;background:var(--sea)}
-.release strong{color:var(--ink);font-weight:660}
-.release .sub{display:block;margin-top:2px;color:var(--muted);font-size:.92em}
+.release li::before{content:"";width:.52em;height:.52em;margin-top:.49em;border-radius:50%;background:var(--sea)}
 @media(max-width:600px){.release{width:92vw}.release ul{min-height:auto;font-size:14.5px;padding:22px 17px;gap:14px}}
 @media(max-height:740px){main{gap:16px;padding-block:20px 28px}.release ul{min-height:auto;padding-block:20px}}
 .download{display:inline-flex;align-items:center;gap:.6em;background:var(--ink);color:white;font:600 17px/1.3 "Segoe UI",system-ui,sans-serif;padding:15px 30px;border-radius:.52em;cursor:default}
@@ -74,18 +72,18 @@ h1 svg{width:1.02em;height:1.02em}
   <div class="release">
    <h1><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-mark"/></svg>Where2InspeCT</h1>
    <ul>
-    <li><span><strong><span data-count="total">14,062</span> multi-turn questions</strong>: <strong><span data-count="train">2,783</span> training</strong>, <strong><span data-count="dev">702</span> development</strong> and <strong><span data-count="test">10,577</span> test</strong> slots.<span class="sub">Strictly patient-disjoint across splits and audited for cross-source scan overlap.</span></span></li>
-    <li><span>Covers <strong><span data-count="scans">4,824</span> test 3D CT scans</strong> from <strong><span data-count="patients">4,207</span> patients</strong> across diverse clinical cohorts.<span class="sub">Spans chest, abdominal, multiphase contrast and longitudinal follow-up imaging.</span></span></li>
-    <li><span><strong>9 tasks</strong>: <span data-task-names>Discover, Prioritize, Adjudicate, Delineate, Investigate, Reconstruct, Quantify, Corroborate and Associate</span>.<span class="sub">Each task isolates a distinct decision—from active search and stopping to belief revision.</span></span></li>
-    <li><span><strong>Unified turn-by-turn interface</strong> (<code>inspect</code>, <code>trace</code>, <code>initial</code>, <code>ask</code>, <code>retrieve</code>, <code>finish</code>).<span class="sub">Enforces task budgets, normalized 3D coordinates, physical millimetre scoring and early stopping.</span></span></li>
-    <li><span><strong>Multimodal clinical inquiry</strong> in <em>Investigate</em> pairs CT reading with patient &amp; record services.<span class="sub">Distinguishes missing chart fields, patient uncertainty and explicit denials without label leakage.</span></span></li>
-    <li><span><strong>Diagnostic controls &amp; three tracks</strong>: Zero-shot, Supervised Adaptation and Policy Learning.<span class="sub">Pairs no-search, random, fixed, guided and cue-timing arms to isolate search policy.</span></span></li>
-    <li><span><strong>Public benchmark / private evaluation split</strong> keeps answers and simulators strictly private.<span class="sub">Public packages supply de-identified prompts, starting slices and controlled volumetric viewing.</span></span></li>
-    <li><span>For <strong>non-commercial academic research only</strong>; source CT cohorts retain their original licenses.<span class="sub">Includes LUNA16, AbdomenAtlas 3.0 Mini, RibFrac, multiphase liver CT, Longitudinal-CT and NLST.</span></span></li>
+    <li><span>The benchmark comprises <span data-count="total">14,062</span> multi-turn questions across <span data-count="train">2,783</span> training, <span data-count="dev">702</span> development and <span data-count="test">10,577</span> test slots, strictly partitioned by patient and audited for cross-source scan overlap.</span></li>
+    <li><span>The test cohort covers <span data-count="scans">4,824</span> 3D CT scans from <span data-count="patients">4,207</span> patients, spanning chest, abdominal, multiphase contrast and longitudinal follow-up clinical studies.</span></li>
+    <li><span>Nine interactive tasks cover <span data-task-names>Discover, Prioritize, Adjudicate, Delineate, Investigate, Reconstruct, Quantify, Corroborate and Associate</span>, each isolating a distinct visual clinical decision.</span></li>
+    <li><span>A unified turn-by-turn session interface supports volumetric inspection, contour tracing, initial judgment, patient questioning and record lookup under task-specific budgets with early stopping.</span></li>
+    <li><span>In Investigate, CT reading is paired with isolated patient and record services that strictly separate missing chart fields, patient uncertainty and explicit denials without revealing diagnoses.</span></li>
+    <li><span>Evaluation supports zero-shot, supervised adaptation and policy learning tracks alongside paired no-search, random, fixed, guided and cue-timing control arms to isolate active search strategy.</span></li>
+    <li><span>Public benchmark packages provide de-identified prompts, starting slices and controlled volumetric viewing, while reference annotations, raw scoring keys and patient simulators remain private.</span></li>
+    <li><span>Released for non-commercial academic research only. Underlying CT cohorts remain governed by their respective source dataset licenses across LUNA16, AbdomenAtlas, RibFrac, Longitudinal-CT and NLST.</span></li>
    </ul>
   </div>
   <button class="download" type="button" disabled><svg class="i" aria-hidden="true"><use href="#i-download"/></svg>Download</button>
 </main>
-<script src="benchmark.js"></script>
+<script src="benchmark.js?v=2"></script>
 </body>
 </html>

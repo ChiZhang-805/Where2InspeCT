@@ -2,7 +2,7 @@
 
 [Explore the nine tasks](https://chizhang-805.github.io/Where2InspeCT/#tasks) · [Leaderboard](https://chizhang-805.github.io/Where2InspeCT/leaderboard.html) · [Download page](https://chizhang-805.github.io/Where2InspeCT/download.html)
 
-Where2InspeCT benchmarks adaptive visual inspection across nine multi-turn 3D CT clinical scenarios. The benchmark comprises 14,062 question slots—2,783 training, 702 development and 10,577 test—with the test set covering 4,824 scans from 4,207 patients.
+Where2InspeCT benchmarks adaptive visual inspection across nine multi-turn 3D CT clinical scenarios. The benchmark comprises 14,062 question slots, including 2,783 training, 702 development and 10,577 test questions, with the test set covering 4,824 scans from 4,207 patients.
 
 ## Explore a task
 
