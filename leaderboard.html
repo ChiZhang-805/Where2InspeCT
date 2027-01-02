@@ -24,6 +24,8 @@ svg{display:block;flex:none}
 nav,.tasks,.links{display:flex;align-items:center}
 nav{gap:clamp(21px,2.38vw,58px);font-size:clamp(16px,1.105vw,24px)}
 nav a{min-height:44px}
+nav .i{width:1.06em;height:1.06em;transition:transform .16s}
+nav a:hover .i{transform:translateY(-1px) scale(1.06)}
 main{width:min(1200px,92%);margin:clamp(30px,4.5vw,70px) auto 64px}
 h1{font-size:clamp(36px,3.4vw,54px);font-weight:750;line-height:1.15;letter-spacing:-.045em}
 .tasks{justify-content:space-between;gap:6px;color:var(--slate);font-weight:550;font-size:16px;margin:26px 0 22px}
@@ -92,13 +94,25 @@ td:last-child{padding-block:7px}
  .links a{width:29px}
  thead th:last-child{width:87px}
 }
-@media(prefers-reduced-motion:reduce){.links svg{transition:none}}
+@media(prefers-reduced-motion:reduce){.links svg,nav .i{transition:none}}
 </style>
 </head>
 <body>
 <svg aria-hidden="true" width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
- <symbol id="i-home" viewBox="0 0 24 24"><path d="M1 10 11 1.8a1.6 1.6 0 0 1 2 0L23 10a1.55 1.55 0 0 1-1 2.75h-1.6V21a1 1 0 0 1-1 1H15v-7H9v7H4.6a1 1 0 0 1-1-1v-8.25H2A1.55 1.55 0 0 1 1 10Z"/></symbol>
- <symbol id="i-download" viewBox="0 0 24 24"><path d="M9.8 1h4.4v9H19l-7 7.2L5 10h4.8zM2 15h3v4h14v-4h3v5q0 2-2 2H4q-2 0-2-2z"/></symbol>
+ <symbol id="i-nav-home" viewBox="0 0 24 24">
+  <rect x="16.2" y="3.2" width="2.8" height="5.2" rx=".7" fill="#c93b32"/>
+  <path fill="#5b9cf6" d="M4.5 10.5 12 4.4l7.5 6.1v10a1.5 1.5 0 0 1-1.5 1.5H6a1.5 1.5 0 0 1-1.5-1.5Z"/>
+  <path fill="#3b82f6" d="M12 4.4 19.5 10.5v10a1.5 1.5 0 0 1-1.5 1.5h-6Z" opacity=".32"/>
+  <path fill="#fef3c7" d="M9.5 22v-6.1a1.5 1.5 0 0 1 1.5-1.5h2a1.5 1.5 0 0 1 1.5 1.5V22Z"/>
+  <path fill="#f59e0b" d="M10.3 22v-5.6a.8.8 0 0 1 .8-.8h1.8a.8.8 0 0 1 .8.8V22Z"/>
+  <circle cx="12.7" cy="18.8" r=".6" fill="#fef3c7"/>
+  <path fill="#ef4444" d="M1.4 11.4a1.35 1.35 0 0 1 .12-1.9l9.4-7.85a1.7 1.7 0 0 1 2.16 0l9.4 7.85a1.35 1.35 0 0 1-1.74 2.06L12 4.35 3.26 11.56a1.35 1.35 0 0 1-1.86-.16Z"/>
+ </symbol>
+ <symbol id="i-nav-download" viewBox="0 0 24 24">
+  <path fill="#2563eb" d="M2.2 14.5a1.3 1.3 0 0 1 2.6 0v4.3c0 .33.27.6.6.6h13.2a.6.6 0 0 0 .6-.6v-4.3a1.3 1.3 0 0 1 2.6 0v4.8A2.7 2.7 0 0 1 19.1 22H4.9a2.7 2.7 0 0 1-2.7-2.7Z"/>
+  <path fill="#10b981" d="M10.1 2.3a1.2 1.2 0 0 1 1.2-1.2h1.4a1.2 1.2 0 0 1 1.2 1.2v7.9h3.4a.9.9 0 0 1 .65 1.52l-5.3 5.5a.9.9 0 0 1-1.3 0l-5.3-5.5a.9.9 0 0 1 .65-1.52h3.4Z"/>
+  <path fill="#34d399" d="M11.3 1.1H12v16.36a.9.9 0 0 1-.65-.24l-5.3-5.5a.9.9 0 0 1 .65-1.52h3.4V2.3a1.2 1.2 0 0 1 1.2-1.2Z"/>
+ </symbol>
  <symbol id="i-file" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" d="M5 2h9l5 5v15H5zM13 2v6h6M8 12h8M8 16h8"/></symbol>
 </svg>
 <header class="top">
@@ -112,8 +126,8 @@ td:last-child{padding-block:7px}
   </svg>Where2InspeCT
  </a>
  <nav aria-label="Main">
-  <a class="inline" href="./"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg>Home</a>
-  <a class="inline" href="download.html"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg>Download</a>
+  <a class="inline" href="./"><svg class="i" aria-hidden="true"><use href="#i-nav-home"/></svg>Home</a>
+  <a class="inline" href="download.html"><svg class="i" aria-hidden="true"><use href="#i-nav-download"/></svg>Download</a>
  </nav>
 </header>
 <main>
