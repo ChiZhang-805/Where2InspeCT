@@ -1,4 +1,4 @@
-# Where2InspeCT: Benchmarking How Medical Agents Seek Evidence Through Multi-Turn Vision–Language Interaction in 3D CT
+# Where2InspeCT: Benchmarking Adaptive Visual Inspection in 3D CT
 
 [Explore the nine tasks](https://chizhang-805.github.io/Where2InspeCT/#tasks) · [Leaderboard](https://chizhang-805.github.io/Where2InspeCT/leaderboard.html) · [Download page](https://chizhang-805.github.io/Where2InspeCT/download.html)
 
