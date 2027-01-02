@@ -31,6 +31,7 @@ h1 svg{width:1.02em;height:1.02em}
 .release ul{contain:inline-size;width:100%;display:grid;gap:clamp(14px,1.9vh,20px);padding:clamp(26px,3.2vw,38px) clamp(22px,2.8vw,34px);background:#f7fafc;border:1px solid var(--rule);border-radius:18px;color:var(--ink);font-size:clamp(15px,1.02vw,16.5px);line-height:1.48;list-style:none}
 .release li{display:grid;grid-template-columns:.54em 1fr;gap:.86em;text-wrap:pretty}
 .release li::before{content:"";width:.52em;height:.52em;margin-top:.48em;border-radius:50%;background:var(--sea)}
+.release strong{font-weight:660}
 @media(max-width:600px){.release{width:90vw}.release ul{font-size:14.5px;padding:20px 17px;gap:14px}}
 @media(max-height:740px){main{gap:18px;padding-block:22px 30px}.release ul{padding-block:22px}}
 .download{display:inline-flex;align-items:center;gap:.6em;background:var(--ink);color:white;font:600 17px/1.3 "Segoe UI",system-ui,sans-serif;padding:15px 30px;border-radius:.52em;cursor:default}
@@ -72,14 +73,14 @@ h1 svg{width:1.02em;height:1.02em}
   <div class="release">
    <h1><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-mark"/></svg>Where2InspeCT</h1>
    <ul>
-    <li><span><span data-count="total">14,062</span> multi-turn questions span <span data-count="train">2,783</span> training, <span data-count="dev">702</span> development and <span data-count="test">10,577</span> test slots across patient-disjoint splits.</span></li>
+    <li><span><strong><span data-count="total">14,062</span> multi-turn questions</strong> span <span data-count="train">2,783</span> training, <span data-count="dev">702</span> development and <span data-count="test">10,577</span> test slots across patient-disjoint splits.</span></li>
     <li><span>The test set covers <span data-count="scans">4,824</span> 3D CT scans from <span data-count="patients">4,207</span> patients across chest, abdominal, multiphase and follow-up cohorts.</span></li>
     <li><span>Nine tasks cover <span data-task-names>Discover, Prioritize, Adjudicate, Delineate, Investigate, Reconstruct, Quantify, Corroborate and Associate</span>.</span></li>
-    <li><span>A unified session interface supports volumetric viewing, contour tracing, patient inquiry and record lookup under budgets.</span></li>
+    <li><span>A <strong>unified session interface</strong> supports volumetric viewing, contour tracing, patient inquiry and record lookup under budgets.</span></li>
     <li><span>Investigate pairs CT reading with isolated patient and record services to separate missing charts from explicit denials.</span></li>
     <li><span>Evaluation spans zero-shot, supervised adaptation and policy learning tracks with paired no-search and guided controls.</span></li>
     <li><span>Public packages include de-identified prompts, starting slices and scan viewers, while labels and simulators stay private.</span></li>
-    <li><span>Released for non-commercial academic research only, with source CT cohorts governed by their original public licenses.</span></li>
+    <li><span>Released for <strong>non-commercial academic research only</strong>, with source CT cohorts governed by their original public licenses.</span></li>
    </ul>
   </div>
   <button class="download" type="button" disabled><svg class="i" aria-hidden="true"><use href="#i-download"/></svg>Download</button>
