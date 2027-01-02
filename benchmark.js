@@ -1,53 +1,53 @@
 // Shared by the project page, download, leaderboard and case replay.
-const counts = { train:2783, dev:702, test:10577, patients:4207, scans:4824 };
+const counts = { total:14062, train:2783, dev:702, test:10577, patients:4207, scans:4824 };
 
 // The order of these tasks is also used by the leaderboard. Within each task,
 // a stable scan key connects its question, images, reference and replay.
 const tasks = [
   {
-    title:'Find', metric:'Unmarked lesion micro F1',
+    title:'Discover', metric:'Lesion-level F1',
     cases:['nodule','chest','clear','trio'],
-    question:'Review both lungs on the chest CT. Use up to two closer views to check possible nodules across adjacent slices. Mark the centre of each distinct nodule once, or report none.'
+    question:'Search both lungs on this chest CT for distinct pulmonary nodules. Use up to five closer views to follow suspected foci across slices and decide when to stop. Mark the centre of every distinct nodule once, or report none.'
   },
   {
-    title:'Survey', metric:'Unmarked organ micro F1',
+    title:'Prioritize', metric:'Unmarked organ micro F1',
     cases:['organs','pancreas','kidney','survey'],
-    question:'The circle marks a known liver lesion. Review both kidneys, the liver and the pancreas for lesions. You have four closer views to divide among them. Report one decision for each organ, counting the kidneys together.'
+    question:'A liver lesion is already documented on this abdominal CT. Allocate up to four closer views across the remaining abdominal organs—including both kidneys, the liver and the pancreas—and report one presence decision per organ.'
   },
   {
-    title:'Verify', metric:'Candidate MCC',
+    title:'Adjudicate', metric:'Candidate MCC',
     cases:['six','trio','clear','chest'],
-    question:'A detector has flagged six sites on a chest CT. Review the marked candidates from A through F and spend up to four closer views on the uncertain ones. Keep each candidate that matches a nodule and reject the rest.'
+    question:'An upstream detector has proposed six candidate sites (A through F) on this chest CT. Submit an initial judgment for each mark, spend up to four closer views checking the most uncertain sites, and return your final keep-or-reject decisions.'
   },
   {
-    title:'Map', metric:'3D box IoU',
+    title:'Delineate', metric:'3D box IoU',
     cases:['renal','hepatic','pancreas','kidney'],
-    question:'One kidney tumour is marked. Search both kidneys for separate foci, including those on distant slices. Give the two opposite corners of the smallest 3D box that contains all the tumour tissue.'
+    question:'One kidney tumour focus is marked, and additional foci may appear on distant slices. Use up to three closer views across depth to establish the complete 3D lesion extent, then return the tightest enclosing 3D bounding box.'
   },
   {
-    title:'Handoff', metric:'Relative key image area',
-    cases:['hepatic','kidney','renal','pancreas'],
-    question:'Select one image to show a colleague the extent of liver disease. Add the areas of all liver tumours on each axial slice. Report the depth of the slice with the largest combined area.'
+    title:'Investigate', metric:'Clinical verification score',
+    cases:['renal','kidney','hepatic','pancreas'],
+    question:'Review this abdominal CT for a preoperative renal handoff. A referral claims the patient has no history of chronic kidney disease. Within your budget (two patient questions, one record lookup and five closer CT views), verify the lesion side, reconcile the claim with evidence and flag any missing information.'
   },
   {
-    title:'Rebuild', metric:'Held-out contour Dice',
+    title:'Reconstruct', metric:'Held-out contour Dice',
     cases:['pancreas','renal','kidney','hepatic'],
-    question:'Choose up to four slices for tracing a pancreatic tumour. Use the area and extent of each returned contour to choose the next slice. The reconstruction is scored on slices held back from tracing.'
+    question:'From the low-resolution abdominal CT, choose up to four slices to trace a pancreatic tumour. Use each returned contour area and extent to adaptively select the next plane; reconstruction is scored on interleaved slices held out from tracing.'
   },
   {
-    title:'Compare', metric:'Largest site and diameter accuracy',
+    title:'Quantify', metric:'Largest site & diameter accuracy',
     cases:['gland','renal','hepatic','caliper'],
-    question:'Which of the two marked pancreatic lesions has the longest axial diameter? Check the slices around A and B. Report the winning label and mark both ends of the diameter on one slice.'
+    question:'Two pancreatic lesions are marked on this abdominal CT. Use up to four closer views across slices to identify which lesion reaches the longest axial diameter in physical millimetres, then report the winning label and both diameter endpoints on one slice.'
   },
   {
-    title:'Phase', metric:'Target acquisition hit',
+    title:'Corroborate', metric:'Cross-phase verification accuracy',
     cases:['contrast','second','first','paired'],
-    question:'Use the second contrast phase on the right for context. On the first phase, choose a point inside a liver lesion. Verify the location on the first scan itself. The two phases may show different lesions.'
+    question:'Compare two contrast-enhanced liver CT phases from the same patient. Using the reference phase on the right as context, spend up to two closer views on the target phase on the left to verify whether the projected finding holds or must be corrected.'
   },
   {
-    title:'Link', metric:'Unlinked identity SR10',
+    title:'Associate', metric:'Identity matching SR10',
     cases:['baseline','close','distant','follow'],
-    question:'Match the four labelled lesions on the baseline CT to the follow-up scan. Use nearby anatomy to keep their identities distinct. Give one follow-up centre for each label in order, without reusing a lesion.'
+    question:'Four lesions are labelled on the baseline CT on the left. Use up to four closer views on the follow-up scan on the right to track each lesion through anatomical landmarks and morphological change, returning one follow-up centre per label without swapping identities.'
   }
 ];
 

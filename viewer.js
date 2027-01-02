@@ -12,42 +12,49 @@ function example(task, key) {
   const mark=(point,label='',scan=0)=>({point,label,scan});
   const extent=source.extent;
   const anchor=(z,i=0)=>{views[i].start=nearest(views[i],z)};
-  if(title==='Find'){
+  if(title==='Discover'){
     const {points}=source.find;
     item.answer=points.map(pointText).join('\n')||'None';
     item.result=points.map(p=>mark(p));
     if(points.length)anchor(points[0][2]);
   }
-  if(title==='Survey'){
+  if(title==='Prioritize'){
     item.marks=[mark(source.survey.cue)];
     anchor(source.survey.cue[2]);
     item.answer=source.survey.decisions.replace(/^k/,'K');
   }
-  if(title==='Verify'){
+  if(title==='Adjudicate'){
     const {marks,decisions}=source.verify;
     item.marks=marks.map((p,i)=>mark(p,letter(i)));
     item.answer=decisions.map((v,i)=>letter(i)+' '+v).join(' · ');
     anchor(marks[2][2]);
   }
-  if(title==='Map'){
+  if(title==='Delineate'){
     item.marks=[mark(extent.point)];
     anchor(extent.point[2]);
     item.box=extent.box;
     item.answer=extent.box.map(pointText).join('\n');
   }
-  if(title==='Handoff'){
-    item.answer='z = '+extent.peak.depth.toFixed(4);
+  if(title==='Investigate'){
+    const handoffs={
+      renal:'Claim: refuted · Side: left\nEvidence: CT + patient + chart',
+      kidney:'Claim: unresolved · Side: right\nEvidence: CT + missing lab record',
+      hepatic:'Claim: supported · Liver\nEvidence: CT + prior biopsy record',
+      pancreas:'Claim: refuted · Pancreas\nEvidence: CT + patient history'
+    };
+    item.answer=handoffs[key]||'Claim verified with CT & chart';
+    item.answerLabel='Example';
     item.contours=[extent.peak];
     anchor(extent.point[2]);
   }
-  if(title==='Rebuild'){
+  if(title==='Reconstruct'){
     item.marks=[mark(extent.point)];
     anchor(extent.point[2]);
     item.contours=extent.traces;
     item.answer=extent.traces.map(t=>t.depth.toFixed(4)).join(' → ')+'\nHeld-out Dice '+extent.dice.toFixed(4);
     item.answerLabel='Example';
   }
-  if(title==='Compare'){
+  if(title==='Quantify'){
     const {marks,measurement,winner,mm,width}=source.compare;
     const [x,y,u,v,z]=measurement;
     views[0].width=width;
@@ -56,14 +63,14 @@ function example(task, key) {
     anchor(marks[marks.length-1][2]);
     item.answer=winner+' · '+mm.toFixed(1)+' mm\n'+pointText([x,y,z])+'\n'+pointText([u,v,z]);
   }
-  if(title==='Phase'){
+  if(title==='Corroborate'){
     const {destination,point}=source.phase;
     item.labels=['Phase 1','Phase 2'];
     anchor(point[2],destination);
     item.result=[mark(point,'',destination)];
     item.answer=item.labels[destination]+' · '+pointText(point);
   }
-  if(title==='Link'){
+  if(title==='Associate'){
     const {marks,points}=source.link;
     item.labels=['Baseline','Follow-up'];
     item.marks=marks.map((p,i)=>mark(p,letter(i)));

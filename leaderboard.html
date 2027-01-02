@@ -134,15 +134,15 @@ td:last-child{padding-block:7px}
  <h1>Leaderboard</h1>
  <div class="tasks" role="navigation" aria-label="Rank by task">
    <a href="#overall" aria-current="page" aria-label="Aggregate · Overall ranking"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21v-9h6v9m0 0V4h6v17m0 0V9h6v12M2 21h20"/></svg>Aggregate</a>
-   <a href="#find" aria-label="Find · Find distinct lesions"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg>Find</a>
-   <a href="#survey" aria-label="Survey · Review each listed organ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3M5.5 12q6.5-8.5 13 0-6.5 8.5-13 0Z"/><circle cx="12" cy="12" r="1.2"/></svg>Survey</a>
-   <a href="#verify" aria-label="Verify · Check candidate lung nodules"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m7 12 3.5 3.5L17 9"/></svg>Verify</a>
-   <a href="#map" aria-label="Map · Enclose all tumor tissue in a 3D box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10"/></svg>Map</a>
-   <a href="#handoff" aria-label="Handoff · Select a key image"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-file"/></svg>Handoff</a>
-   <a href="#rebuild" aria-label="Rebuild · Reconstruct contours from selected slices"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 8 10-5 10 5-10 5L2 8Zm0 5 10 5 10-5M2 17l10 5 10-5"/></svg>Rebuild</a>
-   <a href="#compare" aria-label="Compare · Select and measure the largest marked lesion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 16 13-13a1.4 1.4 0 0 1 2 0l3 3a1.4 1.4 0 0 1 0 2L8 21a1.4 1.4 0 0 1-2 0l-3-3a1.4 1.4 0 0 1 0-2ZM6 13l2 2m1-5 2 2m1-5 2 2m1-5 2 2"/></svg>Compare</a>
-   <a href="#phase" aria-label="Phase · Locate a lesion in the requested acquisition"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></svg>Phase</a>
-   <a href="#link" aria-label="Link · Match lesions across scans"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="5" r="2.6"/><circle cx="19" cy="19" r="2.6"/><path d="M8 5h9a3.5 3.5 0 0 1 0 7H7a3.5 3.5 0 0 0 0 7h9"/></svg>Link</a>
+   <a href="#discover" aria-label="Discover · Lesion-level F1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg>Discover</a>
+   <a href="#prioritize" aria-label="Prioritize · Unmarked organ micro F1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3M5.5 12q6.5-8.5 13 0-6.5 8.5-13 0Z"/><circle cx="12" cy="12" r="1.2"/></svg>Prioritize</a>
+   <a href="#adjudicate" aria-label="Adjudicate · Candidate MCC"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m7 12 3.5 3.5L17 9"/></svg>Adjudicate</a>
+   <a href="#delineate" aria-label="Delineate · 3D box IoU"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10"/></svg>Delineate</a>
+   <a href="#investigate" aria-label="Investigate · Clinical verification score"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-file"/></svg>Investigate</a>
+   <a href="#reconstruct" aria-label="Reconstruct · Held-out contour Dice"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 8 10-5 10 5-10 5L2 8Zm0 5 10 5 10-5M2 17l10 5 10-5"/></svg>Reconstruct</a>
+   <a href="#quantify" aria-label="Quantify · Largest site &amp; diameter accuracy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 16 13-13a1.4 1.4 0 0 1 2 0l3 3a1.4 1.4 0 0 1 0 2L8 21a1.4 1.4 0 0 1-2 0l-3-3a1.4 1.4 0 0 1 0-2ZM6 13l2 2m1-5 2 2m1-5 2 2m1-5 2 2"/></svg>Quantify</a>
+   <a href="#corroborate" aria-label="Corroborate · Cross-phase verification accuracy"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></svg>Corroborate</a>
+   <a href="#associate" aria-label="Associate · Identity matching SR10"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="5" r="2.6"/><circle cx="19" cy="19" r="2.6"/><path d="M8 5h9a3.5 3.5 0 0 1 0 7H7a3.5 3.5 0 0 0 0 7h9"/></svg>Associate</a>
  </div>
  <table aria-label="Where2InspeCT leaderboard">
   <thead>
@@ -252,7 +252,7 @@ td:last-child{padding-block:7px}
 </main>
 <script src="benchmark.js"></script>
 <script>
-// Store scores in tab order, from Find to Link. A missing task has a null score.
+// Store scores in tab order, from Discover to Associate. A missing task has a null score.
 const scores = {};
 const metrics=['Avg. rank', ...tasks.map(t=>t.metric)];
 
